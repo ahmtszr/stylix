@@ -1,0 +1,54 @@
+@use "sass:map";
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// .m-4, .mt-2, .px-3, .mx-auto, .p-md-4 ...
+// m/p: tüm kenarlar, x/y: yatay/dikey, s/e: başlangıç/bitiş (inline),
+// t/b: üst/alt.
+$spacing-properties: (
+  "m": margin,
+  "mx": margin-inline,
+  "my": margin-block,
+  "mt": margin-top,
+  "mb": margin-bottom,
+  "ms": margin-inline-start,
+  "me": margin-inline-end,
+  "p": padding,
+  "px": padding-inline,
+  "py": padding-block,
+  "pt": padding-top,
+  "pb": padding-bottom,
+  "ps": padding-inline-start,
+  "pe": padding-inline-end
+);
+
+$margin-properties: "m", "mx", "my", "mt", "mb", "ms", "me";
+
+@mixin spacing-utilities($breakpoint: "") {
+  $infix: "";
+  @if $breakpoint != "" {
+    $infix: "-#{$breakpoint}";
+  }
+
+  @each $short, $property in $spacing-properties {
+    @each $size in map.keys($spacing-scale) {
+      .#{$short}#{$infix}-#{$size} {
+        #{$property}: var(--spacing-#{$size}) !important;
+      }
+    }
+  }
+
+  @each $short in $margin-properties {
+    .#{$short}#{$infix}-auto {
+      #{map.get($spacing-properties, $short)}: auto !important;
+    }
+  }
+}
+
+@include spacing-utilities();
+
+@each $breakpoint in map.keys($breakpoints) {
+  @include respond-to($breakpoint) {
+    @include spacing-utilities($breakpoint);
+  }
+}

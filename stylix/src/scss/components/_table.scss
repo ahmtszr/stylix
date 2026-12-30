@@ -1,0 +1,72 @@
+@use "../abstracts/variables" as *;
+
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  width: 100%;
+  margin-bottom: var(--spacing-4);
+  color: var(--text);
+  vertical-align: top;
+  border-color: var(--border);
+  border-collapse: collapse;
+
+  > :not(caption) > * > * {
+    padding: var(--spacing-3) var(--spacing-4);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: var(--border);
+  }
+
+  > thead {
+    border-bottom-width: 2px;
+  }
+
+  th {
+    font-weight: var(--font-weight-semibold);
+    text-align: start;
+  }
+
+  tfoot {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  caption {
+    padding-top: var(--spacing-3);
+    padding-bottom: var(--spacing-3);
+    caption-side: bottom;
+    color: var(--text-muted);
+    text-align: start;
+  }
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  background-color: color-mix(in srgb, var(--text) 4%, transparent);
+}
+
+.table-hover > tbody > tr:hover > * {
+  background-color: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.table-bordered > :not(caption) > * > * {
+  border-right-width: 1px;
+  border-right-style: solid;
+  border-right-color: var(--border);
+}
+
+.table-sm > :not(caption) > * > * {
+  padding: var(--spacing-2) var(--spacing-3);
+}
+
+@each $name, $value in $colors {
+  .table-#{$name} {
+    background-color: color-mix(in srgb, #{$value} 12%, transparent);
+    color: color-mix(in srgb, #{$value} 75%, #000000);
+  }
+
+  .table > tbody > tr.table-#{$name} > * {
+    background-color: color-mix(in srgb, #{$value} 12%, transparent);
+  }
+}

@@ -1,0 +1,28 @@
+@use "sass:map";
+@use "../abstracts/variables" as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: var(--spacing-1) var(--spacing-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: var(--radius-full);
+  vertical-align: middle;
+}
+
+@each $name, $value in $colors {
+  .badge-#{$name} {
+    color: map.get($text-on-colors, $name);
+    background-color: #{$value};
+  }
+
+  .badge-outline-#{$name} {
+    color: #{$value};
+    background-color: transparent;
+    border: 1px solid #{$value};
+  }
+}

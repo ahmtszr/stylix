@@ -1,0 +1,105 @@
+/* Stylix dokümantasyonu — kütüphanenin kendisi değil, showcase sayfasına özel stil.
+   Tüm renkler/bölükler kütüphanenin CSS değişkenlerini kullanır. */
+
+.docs-nav {
+  position: sticky;
+  top: var(--spacing-4);
+}
+
+.docs-nav a {
+  display: block;
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--radius-base);
+  color: var(--text-muted);
+}
+
+.docs-nav a:hover,
+.docs-nav a:focus {
+  color: var(--text);
+  background-color: var(--surface);
+  text-decoration: none;
+}
+
+.docs-nav a.active {
+  color: var(--color-primary);
+  background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  font-weight: var(--font-weight-semibold);
+}
+
+.docs-section {
+  padding-bottom: var(--spacing-6);
+  margin-bottom: var(--spacing-6);
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: var(--spacing-4);
+}
+
+.docs-section:last-child {
+  border-bottom: 0;
+}
+
+.docs-section > h2 {
+  padding-top: var(--spacing-2);
+}
+
+.docs-example {
+  padding: var(--spacing-4);
+  margin-bottom: var(--spacing-3);
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-base);
+}
+
+.docs-code-wrap {
+  position: relative;
+}
+
+.docs-code-wrap pre {
+  max-height: 24rem;
+  padding: var(--spacing-4);
+  margin-bottom: var(--spacing-4);
+  overflow: auto;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-base);
+}
+
+.docs-code-wrap pre code {
+  padding: 0;
+  background-color: transparent;
+  border: 0;
+}
+
+.docs-copy {
+  position: absolute;
+  top: var(--spacing-2);
+  right: var(--spacing-2);
+  z-index: 1;
+  background-color: var(--background);
+}
+
+.docs-swatch {
+  display: inline-block;
+  width: 2rem;
+  height: 2rem;
+  vertical-align: middle;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.docs-search {
+  max-width: 28rem;
+}
+
+.docs-badge-breakpoint {
+  font-variant-numeric: tabular-nums;
+}
+
+.docs-empty {
+  display: none;
+  padding: var(--spacing-6);
+  text-align: center;
+  color: var(--text-muted);
+}

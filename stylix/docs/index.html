@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stylix — Dokümantasyon</title>
+  <link rel="stylesheet" href="../dist/css/main.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+
+  <nav class="navbar" aria-label="Dokümantasyon menüsü">
+    <a class="navbar-brand" href="#">Stylix</a>
+    <button class="navbar-toggler" type="button" aria-controls="docsNavbarCollapse" aria-expanded="false" aria-label="Menüyü aç/kapat">☰</button>
+    <div class="navbar-collapse" id="docsNavbarCollapse">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="#baslangic">Başlangıç</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tokenlar">Tokenlar</a></li>
+        <li class="nav-item"><a class="nav-link" href="#butonlar">Bileşenler</a></li>
+        <li class="nav-item"><a class="nav-link" href="../src/demo/index.html">Demo</a></li>
+        <li class="nav-item"><button class="btn btn-outline-primary btn-sm" type="button" data-theme-toggle aria-pressed="false">Karanlık Moda Geç</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="row">
+      <div class="col-12 col-lg-3">
+        <nav class="docs-nav" aria-label="Bölümler">
+          <a href="#baslangic">Başlangıç</a>
+          <a href="#tokenlar">Tokenlar</a>
+          <a href="#temalandirma">Temalandırma</a>
+          <a href="#tipografi">Tipografi</a>
+          <a href="#butonlar">Butonlar</a>
+          <a href="#rozetler">Rozetler</a>
+          <a href="#uyarilar">Uyarılar</a>
+          <a href="#kartlar">Kartlar</a>
+          <a href="#formlar">Formlar</a>
+          <a href="#navbar">Navbar</a>
+          <a href="#dropdown">Dropdown</a>
+          <a href="#modal">Modal</a>
+          <a href="#spinner">Spinner &amp; Progress</a>
+          <a href="#pagination">Sayfalama</a>
+          <a href="#tabs">Sekmeler</a>
+          <a href="#accordion">Akordiyon</a>
+          <a href="#table">Tablolar &amp; Listeler</a>
+          <a href="#toast">Toast &amp; Offcanvas</a>
+          <a href="#grid">Grid</a>
+          <a href="#utilities">Utilities</a>
+        </nav>
+      </div>
+
+      <div class="col-12 col-lg-9">
+        <p>
+          <span class="badge badge-primary">Parça 3</span>
+          <span class="badge badge-outline-secondary">Sürüm 1.0.0</span>
+          <span class="badge badge-secondary docs-badge-breakpoint" id="breakpointIndicator">xs · —</span>
+        </p>
+        <h1>Stylix Dokümantasyonu</h1>
+        <p>
+          Tailwind (utility-first) + Bootstrap (bileşen) karışımı, saf SCSS tabanlı
+          bir kütüphane. Sol menüden bileşene git, canlı örneği dene, kodu kopyala.
+        </p>
+        <input class="form-control docs-search mb-5" id="docsSearch" type="search"
+               placeholder="Bileşen ara: modal, buton, grid…" aria-label="Bileşen ara">
+        <p class="docs-empty">Aramanla eşleşen bölüm bulunamadı.</p>
+
+        <!-- Başlangıç -->
+        <section class="docs-section" id="baslangic" data-search="baslangic kurulum install build css js">
+          <h2>Başlangıç</h2>
+          <ol class="mb-4">
+            <li>Bağımlılıkları kur: <code>npm install</code></li>
+            <li>CSS'i üret: <code>npm run build:css</code> (minify edilmiş) veya
+              <code>npm run build:expanded</code> (okunabilir). İkisini de almak için <code>npm run build</code>.</li>
+            <li>Sayfana CSS ve JS'i ekle. JS, dropdown/modal gibi etkileşimler için gereklidir.</li>
+          </ol>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;link rel="stylesheet" href="dist/css/main.css"&gt;
+
+&lt;div class="container py-5"&gt;
+  &lt;h1&gt;Merhaba&lt;/h1&gt;
+  &lt;button class="btn btn-primary" type="button"&gt;Tıkla&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;script src="dist/js/stylix.js"&gt;&lt;/script&gt;</code></pre>
+          </div>
+          <p class="text-muted text-sm">Doğrulama: <code>npm run verify</code> — build + class kapsaması,
+            kontrast (WCAG AA) ve erişilebilirlik statik denetimlerini çalıştırır.</p>
+        </section>
+
+        <!-- Tokenlar -->
+        <section class="docs-section" id="tokenlar" data-search="token renk color spacing bosluk font tipografi radius breakpoint z-index">
+          <h2>Tokenlar</h2>
+          <p>Tek kaynak: <code>src/scss/abstracts/_variables.scss</code>. Değerler <code>_root.scss</code>
+            ile CSS değişkenine çevrilir (<code>--color-primary</code>, <code>--spacing-4</code> gibi).</p>
+
+          <h3>Renkler</h3>
+          <table class="table table-striped">
+            <thead><tr><th scope="col">Token</th><th scope="col">Hex</th><th scope="col">Örnek</th></tr></thead>
+            <tbody>
+              <tr><td><code>primary</code></td><td>#4f46e5</td><td><span class="docs-swatch bg-primary"></span></td></tr>
+              <tr><td><code>secondary</code></td><td>#64748b</td><td><span class="docs-swatch bg-secondary"></span></td></tr>
+              <tr><td><code>success</code></td><td>#16a34a</td><td><span class="docs-swatch bg-success"></span></td></tr>
+              <tr><td><code>danger</code></td><td>#dc2626</td><td><span class="docs-swatch bg-danger"></span></td></tr>
+              <tr><td><code>warning</code></td><td>#f59e0b</td><td><span class="docs-swatch bg-warning"></span></td></tr>
+              <tr><td><code>info</code></td><td>#0ea5e9</td><td><span class="docs-swatch bg-info"></span></td></tr>
+              <tr><td><code>light</code></td><td>#f8fafc</td><td><span class="docs-swatch bg-light"></span></td></tr>
+              <tr><td><code>dark</code></td><td>#0f172a</td><td><span class="docs-swatch bg-dark"></span></td></tr>
+              <tr><td><code>white</code></td><td>#ffffff</td><td><span class="docs-swatch bg-white"></span></td></tr>
+              <tr><td><code>black</code></td><td>#000000</td><td><span class="docs-swatch bg-black"></span></td></tr>
+              <tr><td><code>gray-100</code></td><td>#f1f5f9</td><td><span class="docs-swatch bg-gray-100"></span></td></tr>
+              <tr><td><code>gray-200</code></td><td>#e2e8f0</td><td><span class="docs-swatch bg-gray-200"></span></td></tr>
+              <tr><td><code>gray-300</code></td><td>#cbd5e1</td><td><span class="docs-swatch bg-gray-300"></span></td></tr>
+              <tr><td><code>gray-400</code></td><td>#94a3b8</td><td><span class="docs-swatch bg-gray-400"></span></td></tr>
+              <tr><td><code>gray-500</code></td><td>#64748b</td><td><span class="docs-swatch bg-gray-500"></span></td></tr>
+              <tr><td><code>gray-600</code></td><td>#475569</td><td><span class="docs-swatch bg-gray-600"></span></td></tr>
+              <tr><td><code>gray-700</code></td><td>#334155</td><td><span class="docs-swatch bg-gray-700"></span></td></tr>
+              <tr><td><code>gray-800</code></td><td>#1e293b</td><td><span class="docs-swatch bg-gray-800"></span></td></tr>
+              <tr><td><code>gray-900</code></td><td>#0f172a</td><td><span class="docs-swatch bg-gray-900"></span></td></tr>
+            </tbody>
+          </table>
+
+          <h3>Boşluk, Font, Kenar &amp; Breakpoint</h3>
+          <table class="table">
+            <thead><tr><th scope="col">Ölçek</th><th scope="col">Değerler</th></tr></thead>
+            <tbody>
+              <tr><td>Boşluk (<code>--spacing-*</code>)</td><td>0, 1: 0.25rem, 2: 0.5rem, 3: 0.75rem, 4: 1rem, 5: 1.25rem, 6: 1.5rem, 8: 2rem, 10: 2.5rem, 12: 3rem, 16: 4rem, 20: 5rem, 24: 6rem</td></tr>
+              <tr><td>Font boyutu (<code>--font-size-*</code>)</td><td>xs: 0.75rem, sm: 0.875rem, base: 1rem, lg: 1.125rem, xl: 1.25rem, 2xl: 1.5rem, 3xl: 1.875rem, 4xl: 2.25rem, 5xl: 3rem</td></tr>
+              <tr><td>Kenar (<code>--radius-*</code>)</td><td>none: 0, sm: 0.25rem, base: 0.5rem, lg: 0.75rem, xl: 1rem, 2xl: 1.5rem, full: 9999px</td></tr>
+              <tr><td>Breakpoint (mobile-first)</td><td>sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px</td></tr>
+              <tr><td>Z-index</td><td>dropdown: 1000, sticky: 1020, fixed: 1030, modal-backdrop: 1040, modal: 1050, popover: 1060, tooltip: 1070</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Temalandırma -->
+        <section class="docs-section" id="temalandirma" data-search="tema theme dark karanlik ozellestirme customize css degisken override">
+          <h2>Temalandırma</h2>
+          <p>Bileşenler Sass değişkenini değil CSS değişkenlerini kullanır; bu yüzden
+            tema, derlemeden sonra bile <code>:root</code> üzerine yazılarak değişir.
+            Aşağıdaki örnekte mor bir <code>--color-primary</code> yalnızca bu kutunun içini etkiler:</p>
+          <div class="docs-example" style="--color-primary: #7c3aed;">
+            <button class="btn btn-primary" type="button">Mor birincil</button>
+            <span class="badge badge-primary">Rozet</span>
+          </div>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;!-- Sayfa seviyesinde override --&gt;
+&lt;style&gt;
+  :root {
+    --color-primary: #7c3aed;
+    --radius-base: 1rem;
+    --spacing-4: 1.25rem;
+  }
+&lt;/style&gt;
+
+&lt;!-- Veya tek bir öğede --&gt;
+&lt;div style="--color-primary: #7c3aed;"&gt;
+  &lt;button class="btn btn-primary"&gt;Mor birincil&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+          <h3>Karanlık mod</h3>
+          <p><code>&lt;html data-theme="dark"&gt;</code> ile açılır; sistem karanlık moddaysa ve
+            kullanıcı açık seçimi yapmadıysa otomatik uygulanır. <code>data-theme-toggle</code>
+            butonu seçimi <code>localStorage</code>'da saklar. Detaylı rehber:
+            <code>docs/theming.md</code>.</p>
+        </section>
+
+        <!-- Tipografi -->
+        <section class="docs-section" id="tipografi" data-search="tipografi typography baslik heading paragraf text">
+          <h2>Tipografi</h2>
+          <div class="docs-example">
+            <h1 class="mb-3">Başlık 1</h1>
+            <h2 class="mb-3">Başlık 2</h2>
+            <h3 class="mb-3">Başlık 3</h3>
+            <p>Normal metin, <strong>kalın</strong> ve <a href="#">bağlantı</a> örneği.
+              <code>code</code> ve <kbd>Esc</kbd> öğeleri de tanımlıdır.</p>
+            <blockquote>Alıntılar sol kenarlı ve italik gösterilir.</blockquote>
+            <p class="text-muted text-sm">Küçük, soluk metin.</p>
+          </div>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;h1&gt;Başlık 1&lt;/h1&gt;
+&lt;p&gt;Normal metin, &lt;strong&gt;kalın&lt;/strong&gt; ve &lt;a href="#"&gt;bağlantı&lt;/a&gt;.&lt;/p&gt;
+&lt;blockquote&gt;Alıntı&lt;/blockquote&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Butonlar -->
+        <section class="docs-section" id="butonlar" data-search="buton button btn birincil primary outline ghost boyut">
+          <h2>Butonlar</h2>
+          <div class="docs-example">
+            <p class="mb-3">
+              <button class="btn btn-primary" type="button">Birincil</button>
+              <button class="btn btn-success" type="button">Başarı</button>
+              <button class="btn btn-danger" type="button">Tehlike</button>
+              <button class="btn btn-warning" type="button">Uyarı</button>
+              <button class="btn btn-info" type="button">Bilgi</button>
+            </p>
+            <p class="mb-3">
+              <button class="btn btn-outline-primary" type="button">Kontur</button>
+              <button class="btn btn-ghost-primary" type="button">Hayalet</button>
+              <button class="btn btn-link" type="button">Bağlantı</button>
+            </p>
+            <p class="mb-0">
+              <button class="btn btn-sm btn-primary" type="button">Küçük</button>
+              <button class="btn btn-lg btn-primary" type="button">Büyük</button>
+              <button class="btn btn-primary" type="button" disabled>Devre Dışı</button>
+            </p>
+          </div>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;button class="btn btn-primary" type="button"&gt;Birincil&lt;/button&gt;
+&lt;button class="btn btn-outline-primary" type="button"&gt;Kontur&lt;/button&gt;
+&lt;button class="btn btn-sm btn-primary" type="button"&gt;Küçük&lt;/button&gt;
+&lt;button class="btn btn-primary" type="button" disabled&gt;Devre Dışı&lt;/button&gt;</code></pre>
+          </div>
+          <p class="text-muted text-sm">Dolu varyantlardaki metin rengi, arka planla
+            kontrastı WCAG AA (&gt;= 4.5:1) karşılayacak şekilde <code>$text-on-colors</code>
+            tablosundan seçilir; <code>npm run verify</code> bunu denetler.</p>
+        </section>
+
+        <!-- Rozetler -->
+        <section class="docs-section" id="rozetler" data-search="rozet badge etiket">
+          <h2>Rozetler</h2>
+          <div class="docs-example">
+            <span class="badge badge-primary">Birincil</span>
+            <span class="badge badge-success">Başarı</span>
+            <span class="badge badge-danger">Tehlike</span>
+            <span class="badge badge-warning">Uyarı</span>
+            <span class="badge badge-outline-primary">Kontur</span>
+            <span class="badge badge-outline-info">Kontur Bilgi</span>
+          </div>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;span class="badge badge-primary"&gt;Birincil&lt;/span&gt;
+&lt;span class="badge badge-outline-primary"&gt;Kontur&lt;/span&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Uyarılar -->
+        <section class="docs-section" id="uyarilar" data-search="uyari alert kapat dismissible">
+          <h2>Uyarılar</h2>
+          <div class="docs-example">
+            <div class="alert alert-success alert-dismissible alert-fade" role="alert">
+              <span>İşlem başarıyla tamamlandı.</span>
+              <button class="btn-close" type="button" aria-label="Uyarıyı kapat"></button>
+            </div>
+            <div class="alert alert-warning alert-dismissible" role="alert">
+              <span>Bu işlem geri alınamaz.</span>
+              <button class="btn-close" type="button" aria-label="Uyarıyı kapat"></button>
+            </div>
+          </div>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;div class="alert alert-success alert-dismissible" role="alert"&gt;
+  &lt;span&gt;İşlem başarıyla tamamlandı.&lt;/span&gt;
+  &lt;button class="btn-close" type="button" aria-label="Uyarıyı kapat"&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Kartlar -->
+        <section class="docs-section" id="kartlar" data-search="kart card">
+          <h2>Kartlar</h2>
+          <div class="docs-example">
+            <div class="row gap-4">
+              <div class="col-12 col-md-6">
+                <div class="card card-hover">
+                  <div class="card-header">Kart Başlığı</div>
+                  <div class="card-body">
+                    <h3 class="card-title">Kart başlığı</h3>
+                    <p class="card-subtitle">Alt başlık</p>
+                    <p class="card-text">Kart gövdesinde metin yer alır.</p>
+                  </div>
+                  <div class="card-footer"><button class="btn btn-sm btn-primary" type="button">Devam et</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;div class="card card-hover"&gt;
+  &lt;div class="card-header"&gt;Kart Başlığı&lt;/div&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h3 class="card-title"&gt;Kart başlığı&lt;/h3&gt;
+    &lt;p class="card-text"&gt;Kart gövdesinde metin yer alır.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Formlar -->
+        <section class="docs-section" id="formlar" data-search="form input select checkbox form-control floating range">
+          <h2>Formlar</h2>
+          <div class="docs-example">
+            <form class="d-flex flex-column gap-3">
+              <div>
+                <label class="form-label" for="docsName">Ad Soyad</label>
+                <input class="form-control" id="docsName" type="text" placeholder="Adını yaz">
+              </div>
+              <div>
+                <label class="form-label" for="docsCity">Şehir</label>
+                <select class="form-select" id="docsCity">
+                  <option>İstanbul</option>
+                  <option>Ankara</option>
+                  <option>İzmir</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <span class="input-group-text">@</span>
+                <input class="form-control" type="text" placeholder="kullaniciadi" aria-label="Kullanıcı adı">
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" id="docsCheck" type="checkbox" checked>
+                <label class="form-check-label" for="docsCheck">Kabul ediyorum</label>
+              </div>
+              <div><button class="btn btn-primary" type="button">Gönder</button></div>
+            </form>
+          </div>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;label class="form-label" for="name"&gt;Ad Soyad&lt;/label&gt;
+&lt;input class="form-control" id="name" type="text" placeholder="Adını yaz"&gt;</code></pre>
+          </div>
+          <p class="text-muted text-sm">Her <code>&lt;input&gt;</code>'un <code>for</code> ile bağlı bir
+            <code>&lt;label&gt;</code>'ı veya <code>aria-label</code> olması gerekir; <code>npm run verify</code> kontrol eder.</p>
+        </section>
+
+        <!-- Navbar -->
+        <section class="docs-section" id="navbar" data-search="navbar navigasyon menu toggler sticky">
+          <h2>Navbar</h2>
+          <p><code>navbar-toggler</code> mobilde menüyü açar/kapatır; lg (992px) ve
+            üzerinde menü her zaman görünür. Sayfa başındaki menü canlı örnektir.</p>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;nav class="navbar"&gt;
+  &lt;a class="navbar-brand" href="#"&gt;Marka&lt;/a&gt;
+  &lt;button class="navbar-toggler" type="button" aria-controls="collapseId" aria-expanded="false"&gt;☰&lt;/button&gt;
+  &lt;div class="navbar-collapse" id="collapseId"&gt;
+    &lt;ul class="navbar-nav"&gt;
+      &lt;li class="nav-item"&gt;&lt;a class="nav-link active" href="#"&gt;Ana Sayfa&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Dropdown -->
+        <section class="docs-section" id="dropdown" data-search="dropdown acilir menu">
+          <h2>Dropdown</h2>
+          <div class="docs-example">
+            <span class="dropdown">
+              <button class="btn btn-primary dropdown-toggle" type="button" aria-expanded="false">Menü</button>
+              <ul class="dropdown-menu">
+                <li><div class="dropdown-header">Seçenekler</div></li>
+                <li><a class="dropdown-item" href="#">Profil</a></li>
+                <li><a class="dropdown-item active" href="#">Ayarlar</a></li>
+                <li><div class="dropdown-divider"></div></li>
+                <li><a class="dropdown-item disabled" href="#">Yakında</a></li>
+              </ul>
+            </span>
+          </div>
+          <p class="text-muted text-sm">Tıklama, dışarı tıklama, <code>Escape</code> ve
+            <code>ArrowDown</code>/<code>ArrowUp</code> ile yönetilir.</p>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;span class="dropdown"&gt;
+  &lt;button class="btn btn-primary dropdown-toggle" type="button" aria-expanded="false"&gt;Menü&lt;/button&gt;
+  &lt;ul class="dropdown-menu"&gt;
+    &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;Profil&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/span&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Modal -->
+        <section class="docs-section" id="modal" data-search="modal pencere dialog popup">
+          <h2>Modal</h2>
+          <div class="docs-example">
+            <button class="btn btn-outline-primary" type="button" data-modal-open="#docsModal">Modalı Aç</button>
+          </div>
+          <div class="modal" id="docsModal" role="dialog" aria-modal="true" aria-labelledby="docsModalTitle" aria-hidden="true">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="docsModalTitle">Örnek Modal</h5>
+                  <button class="btn-close" type="button" data-modal-close aria-label="Modalı kapat"></button>
+                </div>
+                <div class="modal-body"><p>Odak modal içinde hapishte tutulur, <code>Escape</code> ile kapanır.</p></div>
+                <div class="modal-footer">
+                  <button class="btn btn-ghost-secondary" type="button" data-modal-close>Vazgeç</button>
+                  <button class="btn btn-primary" type="button" data-modal-close>Kaydet</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;button class="btn btn-outline-primary" type="button" data-modal-open="#docsModal"&gt;Modalı Aç&lt;/button&gt;
+
+&lt;div class="modal" id="docsModal" role="dialog" aria-modal="true" aria-hidden="true"&gt;
+  &lt;div class="modal-dialog"&gt;&lt;div class="modal-content"&gt;
+    &lt;div class="modal-header"&gt;
+      &lt;h5 class="modal-title"&gt;Örnek Modal&lt;/h5&gt;
+      &lt;button class="btn-close" type="button" data-modal-close aria-label="Modalı kapat"&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="modal-body"&gt;İçerik&lt;/div&gt;
+  &lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Spinner & Progress -->
+        <section class="docs-section" id="spinner" data-search="spinner progress ilerleme yukleniyor">
+          <h2>Spinner &amp; Progress</h2>
+          <div class="docs-example">
+            <p class="d-flex align-items-center gap-4 mb-4">
+              <span class="spinner-border spinner-border-primary" role="status"><span class="visually-hidden">Yükleniyor…</span></span>
+              <span class="spinner-border spinner-border-sm spinner-border-danger" role="status"><span class="visually-hidden">Yükleniyor…</span></span>
+              <span class="spinner-grow spinner-grow-success" role="status"><span class="visually-hidden">Yükleniyor…</span></span>
+            </p>
+            <div class="progress mb-3"><div class="progress-bar" style="width: 40%">%40</div></div>
+            <div class="progress progress-sm mb-3"><div class="progress-bar progress-bar-success" style="width: 75%"></div></div>
+            <div class="progress"><div class="progress-bar progress-bar-striped progress-bar-animated progress-bar-info" style="width: 60%">%60</div></div>
+          </div>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;span class="spinner-border" role="status"&gt;&lt;span class="visually-hidden"&gt;Yükleniyor…&lt;/span&gt;&lt;/span&gt;
+&lt;div class="progress"&gt;&lt;div class="progress-bar" style="width: 40%"&gt;%40&lt;/div&gt;&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Pagination -->
+        <section class="docs-section" id="pagination" data-search="pagination sayfalama sayfa">
+          <h2>Sayfalama</h2>
+          <div class="docs-example">
+            <nav aria-label="Sayfalama">
+              <ul class="pagination mb-0">
+                <li class="page-item disabled"><a class="page-link" href="#">Önceki</a></li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#">Sonraki</a></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;nav aria-label="Sayfalama"&gt;
+  &lt;ul class="pagination"&gt;
+    &lt;li class="page-item active"&gt;&lt;a class="page-link" href="#"&gt;1&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="page-item"&gt;&lt;a class="page-link" href="#"&gt;2&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Tabs -->
+        <section class="docs-section" id="tabs" data-search="tabs sekmeler tab">
+          <h2>Sekmeler</h2>
+          <div class="docs-example">
+            <ul class="nav-tabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" type="button" role="tab" data-tab-target="#docsTab1" aria-selected="true">Bir</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" type="button" role="tab" data-tab-target="#docsTab2" aria-selected="false">İki</button>
+              </li>
+            </ul>
+            <div class="tab-content">
+              <div class="tab-pane active" id="docsTab1" role="tabpanel">Birinci sekme içeriği.</div>
+              <div class="tab-pane" id="docsTab2" role="tabpanel">İkinci sekme içeriği.</div>
+            </div>
+          </div>
+          <p class="text-muted text-sm"><code>ArrowLeft</code>/<code>ArrowRight</code> ile
+            sekmeler arasında gezilebilir.</p>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;ul class="nav-tabs" role="tablist"&gt;
+  &lt;li class="nav-item"&gt;
+    &lt;button class="nav-link active" type="button" role="tab" data-tab-target="#tab1" aria-selected="true"&gt;Bir&lt;/button&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="tab-content"&gt;
+  &lt;div class="tab-pane active" id="tab1" role="tabpanel"&gt;İçerik&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Accordion -->
+        <section class="docs-section" id="accordion" data-search="accordion akordiyon soru cevap">
+          <h2>Akordiyon</h2>
+          <div class="docs-example">
+            <div class="accordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" aria-expanded="true" aria-controls="docsAcc1" data-accordion-target="#docsAcc1">Soru 1</button>
+                </h3>
+                <div class="accordion-collapse show" id="docsAcc1"><div class="accordion-body">Cevap 1.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" aria-expanded="false" aria-controls="docsAcc2" data-accordion-target="#docsAcc2">Soru 2</button>
+                </h3>
+                <div class="accordion-collapse" id="docsAcc2"><div class="accordion-body">Cevap 2.</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;div class="accordion"&gt;
+  &lt;div class="accordion-item"&gt;
+    &lt;h3 class="accordion-header"&gt;
+      &lt;button class="accordion-button" type="button" aria-expanded="true" aria-controls="acc1" data-accordion-target="#acc1"&gt;Soru&lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-collapse show" id="acc1"&gt;
+      &lt;div class="accordion-body"&gt;Cevap&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Breadcrumb -->
+        <section class="docs-section" id="breadcrumb" data-search="breadcrumb firint yazi yol">
+          <h2>Fırınt Yazı (Breadcrumb)</h2>
+          <div class="docs-example">
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="#">Ana Sayfa</a></li>
+                <li class="breadcrumb-item"><a href="#">Belgeler</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Bileşenler</li>
+              </ol>
+            </nav>
+          </div>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;nav aria-label="breadcrumb"&gt;
+  &lt;ol class="breadcrumb"&gt;
+    &lt;li class="breadcrumb-item"&gt;&lt;a href="#"&gt;Ana Sayfa&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="breadcrumb-item active" aria-current="page"&gt;Bileşenler&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Table & List -->
+        <section class="docs-section" id="table" data-search="table tablo list group liste">
+          <h2>Tablolar &amp; Listeler</h2>
+          <div class="docs-example">
+            <div class="table-responsive">
+              <table class="table table-striped table-hover">
+                <caption>Örnek veri</caption>
+                <thead><tr><th scope="col">Ad</th><th scope="col">Durum</th></tr></thead>
+                <tbody>
+                  <tr><td>Ali</td><td><span class="badge badge-success">Aktif</span></td></tr>
+                  <tr><td>Ayşe</td><td><span class="badge badge-secondary">Pasif</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="list-group">
+              <li class="list-group-item active">Aktif öğe</li>
+              <li class="list-group-item list-group-item-success">Başarı durumu</li>
+              <li class="list-group-item disabled">Devre dışı</li>
+            </ul>
+          </div>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;table class="table table-striped"&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Ad&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Ali&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;ul class="list-group"&gt;
+  &lt;li class="list-group-item active"&gt;Aktif öğe&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Toast & Offcanvas -->
+        <section class="docs-section" id="toast" data-search="toast bildirim offcanvas yan panel">
+          <h2>Toast &amp; Offcanvas</h2>
+          <div class="docs-example">
+            <button class="btn btn-outline-primary" type="button" data-toast-target="#docsToast">Toast Göster</button>
+            <button class="btn btn-outline-dark" type="button" data-offcanvas-open="#docsOffcanvas">Yan Paneli Aç</button>
+          </div>
+          <div class="toast-container toast-container-top-end">
+            <div class="toast toast-success" id="docsToast" role="alert" data-toast-delay="5000">
+              <div class="toast-header">
+                <span>Başarılı</span>
+                <button class="btn-close" type="button" data-toast-close aria-label="Toast'i kapat"></button>
+              </div>
+              <div class="toast-body">Toast 5 saniye sonra otomatik kapanır.</div>
+            </div>
+          </div>
+          <div class="offcanvas offcanvas-end" id="docsOffcanvas" role="dialog" aria-modal="true" aria-labelledby="docsOffcanvasTitle" aria-hidden="true">
+            <div class="offcanvas-header">
+              <h5 class="offcanvas-title" id="docsOffcanvasTitle">Yan Panel</h5>
+              <button class="btn-close" type="button" data-offcanvas-close aria-label="Paneli kapat"></button>
+            </div>
+            <div class="offcanvas-body"><p>Offcanvas içeriği.</p></div>
+          </div>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;button class="btn btn-outline-primary" type="button" data-toast-target="#myToast"&gt;Toast Göster&lt;/button&gt;
+&lt;div class="toast-container toast-container-top-end"&gt;
+  &lt;div class="toast" id="myToast" role="alert" data-toast-delay="5000"&gt;
+    &lt;div class="toast-header"&gt;Başlık
+      &lt;button class="btn-close" type="button" data-toast-close aria-label="Toast'i kapat"&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="toast-body"&gt;Mesaj&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Tooltip -->
+        <section class="docs-section" id="tooltip" data-search="tooltip ipucu aciklama">
+          <h2>İpuçları (Tooltip)</h2>
+          <div class="docs-example">
+            <button class="btn btn-outline-primary" type="button" data-tooltip="Yukarıda görünür">Yukarı</button>
+            <button class="btn btn-outline-primary" type="button" data-tooltip="Altta görünür" data-tooltip-placement="bottom">Aşağı</button>
+            <button class="btn btn-outline-primary" type="button" data-tooltip="Sağda görünür" data-tooltip-placement="end">Sağ</button>
+          </div>
+          <p class="text-muted text-sm">Sadece hover/focus ile görünür; bu yüzden
+            <code>data-tooltip</code> odaklanabilir öğelere (buton, bağlantı) uygulanmalıdır.</p>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;button class="btn btn-outline-primary" type="button" data-tooltip="Açıklama"&gt;Yukarı&lt;/button&gt;
+&lt;button class="btn btn-outline-primary" type="button" data-tooltip="Açıklama" data-tooltip-placement="bottom"&gt;Aşağı&lt;/button&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Grid -->
+        <section class="docs-section" id="grid" data-search="grid sutun column row container responsive">
+          <h2>Grid &amp; Container</h2>
+          <p>12 sütunlu, mobile-first grid. <code>col-12 col-md-6 col-lg-4</code> gibi
+            responsive sınıflar kırılıma göre genişliği değiştirir.</p>
+          <div class="docs-example">
+            <div class="row gap-4">
+              <div class="col-12 col-md-6 col-lg-4"><div class="card"><div class="card-body">col-12 / md-6 / lg-4</div></div></div>
+              <div class="col-12 col-md-6 col-lg-4"><div class="card"><div class="card-body">col-12 / md-6 / lg-4</div></div></div>
+              <div class="col-12 col-md-6 col-lg-4"><div class="card"><div class="card-body">col-12 / md-6 / lg-4</div></div></div>
+            </div>
+          </div>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;div class="container"&gt;
+  &lt;div class="row gap-4"&gt;
+    &lt;div class="col-12 col-md-6 col-lg-4"&gt;…&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Utilities -->
+        <section class="docs-section" id="utilities" data-search="utility utilities d-flex gap p m text bg display flex spacing renk">
+          <h2>Utilities</h2>
+          <p>Tailwind tarzı tek iş yapan sınıflar; responsive varyantlarda breakpoint
+            infix'i ortada yer alır: <code>p-md-4</code>, <code>d-lg-flex</code>, <code>text-md-center</code>.</p>
+          <div class="docs-example">
+            <div class="d-flex flex-column flex-md-row gap-4 p-4 bg-surface">
+              <div class="p-3 bg-primary text-white">p-3 bg-primary</div>
+              <div class="p-3 bg-success text-white">p-3 bg-success</div>
+            </div>
+            <p class="mt-4 text-center text-md-start text-uppercase fw-semibold mb-0">Metin utility'leri</p>
+          </div>
+          <table class="table">
+            <thead><tr><th scope="col">Aile</th><th scope="col">Örnek</th><th scope="col">Ne yapar</th></tr></thead>
+            <tbody>
+              <tr><td>Display</td><td><code>d-none</code>, <code>d-md-flex</code></td><td>display değeri</td></tr>
+              <tr><td>Flex</td><td><code>flex-row</code>, <code>justify-content-between</code>, <code>gap-4</code></td><td>flex düzeni ve boşluk</td></tr>
+              <tr><td>Spacing</td><td><code>p-4</code>, <code>mt-2</code>, <code>px-3</code>, <code>mx-auto</code></td><td>padding / margin</td></tr>
+              <tr><td>Text</td><td><code>text-center</code>, <code>text-2xl</code>, <code>fw-bold</code>, <code>lh-tight</code></td><td>hizalama, boyut, ağırlık, satır yüksekliği</td></tr>
+              <tr><td>Colors</td><td><code>text-primary</code>, <code>bg-gray-100</code>, <code>border-danger</code></td><td>metin, arka plan, kenar rengi</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <p class="text-muted text-sm">
+          Erişilebilirlik denetimi: <code>docs/accessibility.md</code> ·
+          Responsive test matrisi: <code>docs/responsive-testing.md</code> ·
+          Temalandırma rehberi: <code>docs/theming.md</code>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="../dist/js/stylix.js"></script>
+  <script src="docs.js"></script>
+</body>
+</html>

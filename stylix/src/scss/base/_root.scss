@@ -1,0 +1,70 @@
+@use "../abstracts/variables" as *;
+
+@mixin theme-dark {
+  --background: #0f172a;
+  --surface: #1e293b;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --input-bg: #1e293b;
+}
+
+:root {
+  // Renkler: --color-primary, --color-gray-500 gibi
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+  @each $name, $value in $grays {
+    --color-#{$name}: #{$value};
+  }
+
+  // Boşluklar: --spacing-1, --spacing-4 gibi
+  @each $name, $value in $spacing-scale {
+    --spacing-#{$name}: #{$value};
+  }
+
+  // Tipografi
+  @each $name, $value in $font-sizes {
+    --font-size-#{$name}: #{$value};
+  }
+  @each $name, $value in $font-weights {
+    --font-weight-#{$name}: #{$value};
+  }
+  @each $name, $value in $line-heights {
+    --line-height-#{$name}: #{$value};
+  }
+
+  // Diğerleri
+  @each $name, $value in $border-radius {
+    --radius-#{$name}: #{$value};
+  }
+  @each $name, $value in $shadows {
+    --shadow-#{$name}: #{$value};
+  }
+  @each $name, $value in $transition-speeds {
+    --transition-#{$name}: #{$value};
+  }
+
+  --font-family-base: #{$font-family-base};
+  --font-family-mono: #{$font-family-mono};
+
+  // Semantic token'lar - Aydınlık tema (varsayılan)
+  --background: #ffffff;
+  --surface: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --input-bg: #ffffff;
+}
+
+// Sistem karanlık moddaysa ve kullanıcı "light" demediyse otomatik karanlık
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include theme-dark;
+  }
+}
+
+// Manuel seçim: <html data-theme="dark">
+[data-theme="dark"] {
+  @include theme-dark;
+}

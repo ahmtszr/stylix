@@ -1,0 +1,59 @@
+name: Deploy docs to Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "stylix/docs/**"
+      - "stylix/src/**"
+      - "stylix/package.json"
+      - "stylix/package-lock.json"
+      - ".github/workflows/deploy-pages.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: stylix
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: stylix/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      # docs/index.html, ../dist ve ../src/js yollarını kullanır;
+      # yapıyı koruyarak repo kökünde _site altına topla.
+      - name: Site paketi hazırla
+        working-directory: ${{ github.workspace }}
+        run: |
+          mkdir -p _site/dist _site/src/js
+          cp -r stylix/docs _site/docs
+          cp -r stylix/dist/. _site/dist/
+          cp stylix/src/js/stylix.js _site/src/js/stylix.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

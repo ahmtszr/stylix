@@ -1,0 +1,61 @@
+{
+  "name": "stylix",
+  "version": "1.0.0",
+  "description": "Stylix SCSS tabanlı UI kütüphanesi",
+  "keywords": [
+    "css",
+    "scss",
+    "stylix",
+    "components",
+    "utilities",
+    "tailwind",
+    "bootstrap"
+  ],
+  "repository":{
+    "type": "git",
+    "url": "https://github.com/ahmtszr/stylix.git"
+  },
+  "homepage": "https://ahmtszr.github.io/stylix/docs/",
+  "license": "MIT",
+  "main": "dist/css/main.css",
+  "style": "dist/css/main.css",
+  "unpkg": "dist/css/main.css",
+  "jsdelivr": "dist/css/main.css",
+  "exports": {
+    ".": {
+      "style": "./dist/css/main.css",
+      "default": "./dist/css/main.css"
+    },
+    "./css": "./dist/css/main.css",
+    "./css/main.css": "./dist/css/main.css",
+    "./css/main-expanded.css": "./dist/css/main-expanded.css",
+    "./js": "./dist/js/stylix.js",
+    "./js/stylix.js": "./dist/js/stylix.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "npm run build:css && npm run build:expanded && npm run build:js",
+    "build:css": "sass src/scss/main.scss dist/css/main.css --style=compressed --source-map",
+    "build:expanded": "sass src/scss/main.scss dist/css/main-expanded.css --style=expanded --source-map",
+    "build:js": "node scripts/build-js.mjs",
+    "watch": "npm run watch:css",
+    "watch:css": "sass --watch src/scss/main.scss:dist/css/main.css",
+    "watch:expanded": "sass --watch src/scss/main.scss:dist/css/main-expanded.css",
+    "verify": "npm run build && node scripts/verify.mjs",
+    "test": "npm run verify",
+    "prepublishOnly": "npm run verify",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "sass": "^2.3.0"
+  }
+}

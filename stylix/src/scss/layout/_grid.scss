@@ -1,0 +1,94 @@
+@use "sass:math";
+@use "sass:map";
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+:root {
+  --grid-gutter-x: 1.5rem;
+  --grid-gutter-y: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: calc(var(--grid-gutter-y) * -1);
+  margin-inline: calc(var(--grid-gutter-x) * -0.5);
+}
+
+.col {
+  flex: 1 0 0;
+  padding-top: var(--grid-gutter-y);
+  padding-inline: calc(var(--grid-gutter-x) * 0.5);
+  max-width: 100%;
+}
+
+@for $i from 1 through 12 {
+  .col-#{$i} {
+    flex: 0 0 auto;
+    width: math.percentage(math.div($i, 12));
+    padding-top: var(--grid-gutter-y);
+    padding-inline: calc(var(--grid-gutter-x) * 0.5);
+  }
+
+  .offset-#{$i} {
+    margin-left: math.percentage(math.div($i, 12));
+  }
+}
+
+.col-auto {
+  flex: 0 0 auto;
+  width: auto;
+  padding-top: var(--grid-gutter-y);
+  padding-inline: calc(var(--grid-gutter-x) * 0.5);
+}
+
+// Responsive sütunlar: .col-md-6, .offset-lg-2 vb.
+@each $breakpoint in map.keys($breakpoints) {
+  @include respond-to($breakpoint) {
+    .col-#{$breakpoint} {
+      flex: 1 0 0;
+      max-width: 100%;
+      padding-top: var(--grid-gutter-y);
+      padding-inline: calc(var(--grid-gutter-x) * 0.5);
+    }
+
+    .col-#{$breakpoint}-auto {
+      flex: 0 0 auto;
+      width: auto;
+      padding-top: var(--grid-gutter-y);
+      padding-inline: calc(var(--grid-gutter-x) * 0.5);
+    }
+
+    @for $i from 1 through 12 {
+      .col-#{$breakpoint}-#{$i} {
+        flex: 0 0 auto;
+        width: math.percentage(math.div($i, 12));
+        padding-top: var(--grid-gutter-y);
+        padding-inline: calc(var(--grid-gutter-x) * 0.5);
+      }
+
+      .offset-#{$breakpoint}-#{$i} {
+        margin-left: math.percentage(math.div($i, 12));
+      }
+    }
+  }
+}
+
+// Satırda eşit sütunlar: .row-cols-3 (her satırda 3 sütun)
+@for $n from 1 through 6 {
+  .row-cols-#{$n} > * {
+    flex: 0 0 auto;
+    width: math.percentage(math.div(1, $n));
+  }
+}
+
+@each $breakpoint in map.keys($breakpoints) {
+  @include respond-to($breakpoint) {
+    @for $n from 1 through 6 {
+      .row-cols-#{$breakpoint}-#{$n} > * {
+        flex: 0 0 auto;
+        width: math.percentage(math.div(1, $n));
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+@use "sass:map";
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.container,
+.container-fluid {
+  width: 100%;
+  padding-inline: var(--spacing-4);
+  margin-inline: auto;
+}
+
+.container {
+  @each $breakpoint, $max-width in $container-max-widths {
+    @include respond-to($breakpoint) {
+      max-width: $max-width;
+    }
+  }
+}
+
+// Belirli bir breakpoint'ten itibaren sabitlenen varyantlar
+// .container-sm : sm'den itibaren 540px, altında tam genişlik
+@each $breakpoint, $max-width in $container-max-widths {
+  .container-#{$breakpoint} {
+    width: 100%;
+    padding-inline: var(--spacing-4);
+    margin-inline: auto;
+
+    @include respond-to($breakpoint) {
+      max-width: $max-width;
+    }
+  }
+}

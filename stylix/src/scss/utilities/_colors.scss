@@ -1,0 +1,39 @@
+@use "../abstracts/variables" as *;
+
+// .text-primary, .bg-danger, .border-gray-300 ...
+// Renkler $colors ve $grays token'larından üretilir.
+@mixin color-utilities($palette) {
+  @each $name, $value in $palette {
+    .text-#{$name} {
+      color: var(--color-#{$name}) !important;
+    }
+
+    .bg-#{$name} {
+      background-color: var(--color-#{$name}) !important;
+    }
+
+    .border-#{$name} {
+      border-color: var(--color-#{$name}) !important;
+    }
+  }
+}
+
+@include color-utilities($colors);
+@include color-utilities($grays);
+
+// Semantic (tema duyarlı) yardımcılar: _root.scss değişkenlerini kullanır.
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.text-body {
+  color: var(--text) !important;
+}
+
+.bg-body {
+  background-color: var(--background) !important;
+}
+
+.bg-surface {
+  background-color: var(--surface) !important;
+}

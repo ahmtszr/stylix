@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stylix — Demo</title>
+  <link rel="stylesheet" href="../../dist/css/main.css">
+</head>
+<body>
+
+  <!-- Navbar: toggler + collapse + dropdown (Parça 2 JS) -->
+  <nav class="navbar" aria-label="Demo menüsü">
+    <a class="navbar-brand" href="#">Stylix</a>
+    <button class="navbar-toggler" type="button" aria-controls="demoNavbarCollapse" aria-expanded="false" aria-label="Menüyü aç/kapat">☰</button>
+    <div class="navbar-collapse" id="demoNavbarCollapse">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="#tipografi">Tipografi</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bileşenler">Bileşenler</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" aria-expanded="false">Etkileşim</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#modal">Modal</a></li>
+            <li><a class="dropdown-item" href="#tabs">Sekmeler</a></li>
+            <li><div class="dropdown-divider"></div></li>
+            <li><button class="dropdown-item" type="button" data-toast-target="#demoToast">Toast göster</button></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="#tablolar">Tablolar</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+      <h1 class="m-0">Stylix</h1>
+      <button type="button" class="btn btn-outline-primary" data-theme-toggle aria-pressed="false">
+        Karanlık Moda Geç
+      </button>
+    </div>
+
+    <p>
+      Tailwind (utility-first) + Bootstrap (bileşen) karışımı SCSS kütüphanesi.
+      Parça 1: temel + utilities. <strong>Parça 2:</strong> etkileşim JS'i
+      (dropdown, modal, navbar, alert, tabs, accordion, toast, offcanvas)
+      ve 11 yeni bileşen.
+    </p>
+
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#">Ana Sayfa</a></li>
+        <li class="breadcrumb-item"><a href="#">Dokümantasyon</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Demo</li>
+      </ol>
+    </nav>
+
+    <hr>
+
+    <h2 id="tipografi">Tipografi</h2>
+    <p>Responsive başlıklar <strong>respond-to</strong> mixin'i ile büyüyor.</p>
+    <h2>Alt Başlık</h2>
+    <h3>Üçüncü Seviye</h3>
+    <p>Bu paragraf <span class="text-primary fw-bold">text-primary</span> ve
+      <span class="text-danger">text-danger</span> utility'leriyle renklendirildi.</p>
+    <blockquote>İyi bir tasarım sisteminin sırrı, tek yerden yönetilen token'lardır.</blockquote>
+    <p class="text-muted text-sm">Bu küçük bir metindir.</p>
+
+    <hr>
+
+    <h2 id="bileşenler">Butonlar, Rozetler &amp; Uyarılar</h2>
+    <p>
+      <button class="btn btn-primary" type="button">Birincil</button>
+      <button class="btn btn-success" type="button">Başarı</button>
+      <button class="btn btn-outline-danger" type="button">Kontur</button>
+      <button class="btn btn-ghost-info" type="button">Hayalet</button>
+      <button class="btn btn-primary" type="button" disabled>Devre Dışı</button>
+    </p>
+    <p>
+      <span class="badge badge-primary">Yeni</span>
+      <span class="badge badge-outline-success">Onaylandı</span>
+      <span class="badge badge-outline-danger">Hata</span>
+      <span class="badge badge-warning text-dark">Bekliyor</span>
+    </p>
+    <div class="alert alert-success alert-dismissible alert-fade" role="alert">
+      <span>Değişiklikler başarıyla kaydedildi.</span>
+      <button class="btn-close" type="button" aria-label="Uyarıyı kapat"></button>
+    </div>
+    <div class="alert alert-danger alert-dismissible" role="alert">
+      <span>Kaydetme başarısız oldu, tekrar dene.</span>
+      <button class="btn-close" type="button" aria-label="Uyarıyı kapat"></button>
+    </div>
+
+    <hr>
+
+    <h2>Formlar</h2>
+    <form class="d-flex flex-column gap-3">
+      <div>
+        <label class="form-label" for="demoName">Ad Soyad</label>
+        <input class="form-control" id="demoName" type="text" placeholder="Adını yaz">
+        <div class="form-text">Bilgilerin yalnızca demo için kullanılır.</div>
+      </div>
+      <div class="input-group">
+        <span class="input-group-text">@</span>
+        <input class="form-control" type="text" placeholder="kullaniciadi" aria-label="Kullanıcı adı">
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" id="demoCheck" type="checkbox" checked>
+        <label class="form-check-label" for="demoCheck">Bildirimleri kabul ediyorum</label>
+      </div>
+      <div>
+        <button class="btn btn-primary" type="button">Gönder</button>
+      </div>
+    </form>
+
+    <hr>
+
+    <h2>Dropdown, Modal &amp; Offcanvas</h2>
+    <p>
+      <span class="dropdown">
+        <button class="btn btn-primary dropdown-toggle" type="button" aria-expanded="false">Menü</button>
+        <ul class="dropdown-menu">
+          <li><div class="dropdown-header">Seçenekler</div></li>
+          <li><a class="dropdown-item" href="#">Profil</a></li>
+          <li><a class="dropdown-item active" href="#">Ayarlar</a></li>
+          <li><div class="dropdown-divider"></div></li>
+          <li><a class="dropdown-item disabled" href="#">Yakında</a></li>
+        </ul>
+      </span>
+      <button class="btn btn-outline-primary" type="button" data-modal-open="#demoModal">Modalı Aç</button>
+      <button class="btn btn-outline-dark" type="button" data-offcanvas-open="#demoOffcanvas">Yan Paneli Aç</button>
+    </p>
+    <p class="text-muted text-sm">Dropdown dışına tıklama veya <code>Escape</code> ile kapanır.</p>
+
+    <div class="modal modal-lg" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="demoModalTitle">Örnek Modal</h5>
+            <button class="btn-close" type="button" data-modal-close aria-label="Modalı kapat"></button>
+          </div>
+          <div class="modal-body">
+            <p>Bu modal <code>data-modal-open</code> ile açılır; <code>Escape</code>,
+              dışarıya tıklama veya kapat butonu ile kapanır. Odak, modal içindeki
+              ilk öğeye alınır ve kapanınca tetikleyiciye geri döner.</p>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-ghost-secondary" type="button" data-modal-close>Vazgeç</button>
+            <button class="btn btn-primary" type="button" data-modal-close>Kaydet</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="offcanvas offcanvas-start" id="demoOffcanvas" role="dialog" aria-modal="true" aria-labelledby="demoOffcanvasTitle" aria-hidden="true">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="demoOffcanvasTitle">Yan Panel</h5>
+        <button class="btn-close" type="button" data-offcanvas-close aria-label="Paneli kapat"></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item active">Ana Sayfa</li>
+          <li class="list-group-item">Bileşenler</li>
+          <li class="list-group-item">Belgeler</li>
+          <li class="list-group-item disabled">Yakında</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr>
+
+    <h2 id="tabs">Sekmeler</h2>
+    <ul class="nav-tabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" type="button" role="tab" data-tab-target="#tab-bir" aria-selected="true">Bir</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" type="button" role="tab" data-tab-target="#tab-iki" aria-selected="false">İki</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link disabled" type="button" role="tab" aria-selected="false">Devre Dışı</button>
+      </li>
+    </ul>
+    <div class="tab-content">
+      <div class="tab-pane active" id="tab-bir" role="tabpanel">Birinci sekme içeriği.</div>
+      <div class="tab-pane" id="tab-iki" role="tabpanel">İkinci sekme içeriği.</div>
+    </div>
+
+    <hr>
+
+    <h2>Akordiyon</h2>
+    <div class="accordion" id="demoAccordion">
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button" type="button" aria-expanded="true" aria-controls="acc-1" data-accordion-target="#acc-1">Kütüphane nasıl kurulur?</button>
+        </h3>
+        <div class="accordion-collapse show" id="acc-1">
+          <div class="accordion-body"><code>npm install</code> ile bağımlılıkları, <code>npm run build:css</code> ile CSS'i üret.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-2" data-accordion-target="#acc-2">Karanlık mod nasıl açılır?</button>
+        </h3>
+        <div class="accordion-collapse" id="acc-2">
+          <div class="accordion-body"><code>&lt;html data-theme="dark"&gt;</code> kullan ya da <code>data-theme-toggle</code> butonu ekle.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button" type="button" aria-expanded="false" aria-controls="acc-3" data-accordion-target="#acc-3">Renkler nereden değiştirilir?</button>
+        </h3>
+        <div class="accordion-collapse" id="acc-3">
+          <div class="accordion-body"><code>src/scss/abstracts/_variables.scss</code> içindeki map'leri düzenle; tüm bileşenler ve utility'ler otomatik güncellenir.</div>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <h2>Yükleme, İlerleme &amp; Sayfalama</h2>
+    <p class="d-flex align-items-center gap-4">
+      <span class="spinner-border spinner-border-primary" role="status"><span class="visually-hidden">Yükleniyor…</span></span>
+      <span class="spinner-border spinner-border-sm spinner-border-danger" role="status"><span class="visually-hidden">Yükleniyor…</span></span>
+      <span class="spinner-grow spinner-grow-success" role="status"><span class="visually-hidden">Yükleniyor…</span></span>
+      <span class="text-muted text-sm">Spinner'lar</span>
+    </p>
+    <div class="progress mb-3"><div class="progress-bar" style="width: 40%">%40</div></div>
+    <div class="progress progress-sm mb-3"><div class="progress-bar progress-bar-success" style="width: 75%"></div></div>
+    <div class="progress mb-4"><div class="progress-bar progress-bar-striped progress-bar-animated progress-bar-info" style="width: 60%">%60</div></div>
+
+    <nav aria-label="Sayfalama">
+      <ul class="pagination">
+        <li class="page-item disabled"><a class="page-link" href="#">Önceki</a></li>
+        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+        <li class="page-item"><a class="page-link" href="#">2</a></li>
+        <li class="page-item"><a class="page-link" href="#">3</a></li>
+        <li class="page-item"><a class="page-link" href="#">Sonraki</a></li>
+      </ul>
+    </nav>
+
+    <hr>
+
+    <h2>İpuçları (Tooltip)</h2>
+    <p>
+      <button class="btn btn-outline-primary" type="button" data-tooltip="Üstte görünür">Yukarı</button>
+      <button class="btn btn-outline-primary" type="button" data-tooltip="Altta görünür" data-tooltip-placement="bottom">Aşağı</button>
+      <button class="btn btn-outline-primary" type="button" data-tooltip="Solda görünür" data-tooltip-placement="start">Sol</button>
+      <button class="btn btn-outline-primary" type="button" data-tooltip="Sağda görünür" data-tooltip-placement="end">Sağ</button>
+    </p>
+
+    <hr>
+
+    <h2>Utilities — Spacing &amp; Flex</h2>
+    <div class="d-flex flex-column flex-md-row gap-4 p-4 bg-surface">
+      <div class="p-4 bg-primary text-white">p-4 · bg-primary</div>
+      <div class="p-3 bg-success text-white">p-3 · bg-success</div>
+      <div class="p-2 bg-warning">p-2 · bg-warning</div>
+    </div>
+    <p class="mt-4 mb-0 text-sm text-muted">
+      Yukarıdaki kutular <code>d-flex flex-column flex-md-row gap-4</code> ile
+      mobilde alt alta, md ve üzerinde yan yana diziliyor.
+    </p>
+
+    <hr>
+
+    <h2>Utilities — Display &amp; Text</h2>
+    <p class="d-none d-md-block mb-2">Bu satır yalnızca md (768px) ve üzerinde görünür.</p>
+    <p class="text-center text-md-start text-uppercase fw-semibold">Ortalanmış / sola hizalı · text-uppercase</p>
+    <p class="text-truncate" style="max-width: 24rem;">Bu uzun metin text-truncate ile tek satıra sığdırılıyor ve taşan kısım üç nokta ile kesiliyor.</p>
+
+    <hr>
+
+    <h2>Grid</h2>
+    <div class="row gap-4">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card card-hover">
+          <div class="card-body">
+            <h3 class="card-title">Kart 1</h3>
+            <p class="card-text">col-12 col-md-6 col-lg-4</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card card-hover">
+          <div class="card-body">
+            <h3 class="card-title">Kart 2</h3>
+            <p class="card-text">Aynı grid, farklı kırılımlar.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card card-hover">
+          <div class="card-body">
+            <h3 class="card-title">Kart 3</h3>
+            <p class="card-text">Responsive sütunlar padding taşır.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <h2 id="tablolar">Tablo &amp; Liste</h2>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <caption>Kütüphane parçaları</caption>
+        <thead>
+          <tr><th scope="col">Parça</th><th scope="col">Durum</th><th scope="col">Kapsam</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Temel</td><td><span class="badge badge-success">Tamam</span></td><td>Utilities + build onarımı</td></tr>
+          <tr><td>2. Etkileşim</td><td><span class="badge badge-success">Tamam</span></td><td>JS modülleri + yeni bileşenler</td></tr>
+          <tr><td>3. Dokümantasyon</td><td><span class="badge badge-warning text-dark">Bekliyor</span></td><td>Showcase + erişilebilirlik</td></tr>
+          <tr class="table-info"><td>4. Teslim</td><td><span class="badge badge-secondary">Planlandı</span></td><td>Paketleme + yayın</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="list-group">
+      <li class="list-group-item active">Aktif öğe</li>
+      <li class="list-group-item list-group-item-success">Başarı durumu</li>
+      <li class="list-group-item">Normal öğe <span class="badge badge-primary ms-auto">12</span></li>
+      <li class="list-group-item disabled">Devre dışı öğe</li>
+    </ul>
+
+    <p class="mt-5 text-sm text-muted">
+      Parça 1–4 tamam. Detay: <code>PLAN.md</code> ve <code>docs/integrations.md</code>
+    </p>
+  </main>
+
+  <!-- Toast: sağ üstte, tetikleyiciler data-toast-target="#demoToast" kullanır -->
+  <div class="toast-container toast-container-top-end">
+    <div class="toast toast-success" id="demoToast" role="alert" data-toast-delay="5000">
+      <div class="toast-header">
+        <span>Başarılı</span>
+        <button class="btn-close" type="button" data-toast-close aria-label="Toast'i kapat"></button>
+      </div>
+      <div class="toast-body">Toast 5 saniye sonra otomatik kapanır.</div>
+    </div>
+  </div>
+
+  <script src="../js/stylix.js"></script>
+</body>
+</html>

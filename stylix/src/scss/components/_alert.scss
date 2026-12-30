@@ -1,0 +1,56 @@
+@use "../abstracts/variables" as *;
+
+.alert {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  padding: var(--spacing-4);
+  margin-bottom: var(--spacing-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  transition: opacity var(--transition-fast);
+}
+
+// .alert-fade: kapatma butonuna basınca JS opacity ile solup kaldırır.
+.alert-fade {
+  transition: opacity var(--transition-fast);
+}
+
+.alert-dismissible {
+  padding-right: var(--spacing-12);
+
+  .btn-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: var(--spacing-4);
+  }
+}
+
+.btn-close {
+  padding: 0;
+  font-size: var(--font-size-lg);
+  line-height: 1;
+  color: currentColor;
+  opacity: 0.6;
+  background: transparent;
+  border: 0;
+
+  &::before {
+    content: "\00d7"; // ×
+  }
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+@each $name, $value in $colors {
+  .alert-#{$name} {
+    color: color-mix(in srgb, #{$value} 75%, #000000);
+    background-color: color-mix(in srgb, #{$value} 12%, transparent);
+    border-color: color-mix(in srgb, #{$value} 40%, transparent);
+  }
+}
