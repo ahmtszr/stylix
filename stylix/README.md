@@ -8,6 +8,7 @@ değişkenleri üzerinden temaya duyarlıdır (açık / karanlık mod).
 
 **Sürüm 1.0.0 — 4 parça da tamam.** Paketleme, dokümantasyon ve doğrulama
 hazır. Plan: [`PLAN.md`](PLAN.md) · Değişiklikler: [`CHANGELOG.md`](CHANGELOG.md)
+· Kılavuz (farklar, avantajlar, ne yapılabilir): [`docs/guide.md`](docs/guide.md)
 
 GitHub bağlantısı için:
 [`docs/integrations.md`](docs/integrations.md)
@@ -103,8 +104,9 @@ bir kapsamda, saf SCSS ile yazılmıştır. Gerçek farklar şunlardır:
 - **Bootstrap/Tailwind'in çekirdeğinde olmayan bileşenler:** Komut paneli
   (Ctrl/Cmd+K, canlı filtre + klavye gezinmesi) ve zaman çizelgesi
   (timeline), birinci sınıf bileşen olarak gelir.
-- **Türkçe dokümantasyon ve örnekler:** Dokümantasyon, demo ve iki örnek
-  proje (`examples/kitabevi/`, `examples/panel/`) Türkçe hazırlandı.
+- **Türkçe dokümantasyon ve örnekler:** Dokümantasyon, demo ve üç örnek
+  proje (`examples/kitabevi/`, `examples/panel/`, `examples/form-builder/`)
+  Türkçe hazırlandı. Derinlemesine karşılaştırma: [`docs/guide.md`](docs/guide.md).
 
 Dürüst not: Stylix, Bootstrap/Tailwind kadar olgun, hızlı ya da geniş bir
 ekosisteme sahip değildir; JIT derleme yoktur, bileşen sayısı bilerek

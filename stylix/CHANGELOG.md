@@ -17,6 +17,8 @@ ve [SemVer](https://semver.org/lang/tr/) sürümleme kuralına uyar.
 - Üçüncü örnek proje: `examples/form-builder/` (araç paletli, canlı
   önizlemeli form oluşturucu; telefon/TC Kimlik No biçimleme ve
   doğrulama, HTML/JSON dışa aktarma, şablonlar).
+- Kılavuz: `docs/guide.md` (Bootstrap/Tailwind karşılaştırması, avantajlar,
+  mimari, bileşen/utility kataloğu, SSS).
 
 ### Düzeltilenler
 
