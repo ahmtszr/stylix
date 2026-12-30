@@ -13,7 +13,8 @@ pagination, tooltip ve tema geçişi.
 ```bash
 # stylix/ kökünden
 npm run build
-python3 -m http.server 8080   # http://localhost:8080/examples/kitabevi/
+python3 -m http.server 8000   # http://localhost:8000/examples/kitabevi/
+# 8080 kullanılıyorsa (örn. Apache) farklı bir port seç: python3 -m http.server 8001
 ```
 
 `index.html`, CSS/JS'i `../../dist/` yolundan yükler; bu yüzden sayfayı
