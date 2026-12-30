@@ -1,0 +1,47 @@
+/* Form Oluşturucu örneğine özel stiller. Bileşen stilleri tekrar
+   tanımlanmaz; yalnızca oluşturucu ızgarası (seçili alan, araç çubuğu)
+   için kullanılır. Renkler Stylix token'larından okunur. */
+
+.builder-field {
+  position: relative;
+  padding: var(--spacing-3);
+  border: 1px dashed transparent;
+  border-radius: var(--radius-base);
+}
+
+.builder-field.selected {
+  border-color: var(--color-primary);
+  background-color: color-mix(in srgb, var(--color-primary) 5%, transparent);
+}
+
+.builder-tools {
+  display: none;
+  position: absolute;
+  top: calc(-1 * var(--spacing-3));
+  right: var(--spacing-3);
+  z-index: 2;
+  gap: var(--spacing-1);
+  padding: var(--spacing-1);
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.builder-field.selected .builder-tools {
+  display: flex;
+}
+
+.builder-tool {
+  text-align: left;
+}
+
+.builder-options .is-invalid .form-check-input,
+.form-check.is-invalid .form-check-input {
+  border-color: var(--color-danger);
+}
+
+.builder-options.is-invalid ~ .invalid-feedback,
+.form-check.is-invalid ~ .invalid-feedback {
+  display: block;
+}

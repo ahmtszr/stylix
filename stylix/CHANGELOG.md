@@ -14,6 +14,9 @@ ve [SemVer](https://semver.org/lang/tr/) sürümleme kuralına uyar.
 - Yeni bileşenler: Zaman Çizelgesi (timeline) ve Komut Paneli
   (Ctrl/Cmd+K, canlı filtre, klavye gezinmesi).
 - İkinci örnek proje: `examples/panel/` (yönetici paneli).
+- Üçüncü örnek proje: `examples/form-builder/` (araç paletli, canlı
+  önizlemeli form oluşturucu; telefon/TC Kimlik No biçimleme ve
+  doğrulama, HTML/JSON dışa aktarma, şablonlar).
 
 ### Düzeltilenler
 

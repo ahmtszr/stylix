@@ -126,5 +126,8 @@ npx serve .   # veya: python3 -m http.server
 (sepet), toast, tablo ve form ile çalışan küçük bir kitapçı sayfası.
 `examples/panel/` — vurgu temaları, zaman çizelgesi, komut paneli ve
 arama/sayfalamalı kullanıcı tablosu ile küçük bir yönetici paneli.
-Build sonrası `stylix/` kökünden servis edip `examples/kitabevi/` veya
-`examples/panel/` adresini aç.
+`examples/form-builder/` — araç paletinden (metin, e-posta, telefon,
+TC Kimlik No, seçim, kaydırıcı vb.) canlı önizlemeli form oluşturucu;
+doğrulama, HTML/JSON dışa aktarma ve şablonlar dahil.
+Build sonrası `stylix/` kökünden servis edip `examples/` altındaki
+adresleri aç.
