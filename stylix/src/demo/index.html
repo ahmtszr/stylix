@@ -34,16 +34,24 @@
 
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
       <h1 class="m-0">Stylix</h1>
-      <button type="button" class="btn btn-outline-primary" data-theme-toggle aria-pressed="false">
-        Karanlık Moda Geç
-      </button>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <button type="button" class="btn btn-primary btn-sm" data-command-palette-open="#demoPalette">Komut Paneli (Ctrl+K)</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-accent="default" aria-pressed="true">Varsayılan</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-accent="ocean" aria-pressed="false">Okyanus</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-accent="forest" aria-pressed="false">Orman</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-accent="sunset" aria-pressed="false">Gün Batımı</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-accent="rose" aria-pressed="false">Gül</button>
+        <button type="button" class="btn btn-outline-primary" data-theme-toggle aria-pressed="false">
+          Karanlık Moda Geç
+        </button>
+      </div>
     </div>
 
     <p>
       Saf SCSS tabanlı bir UI kütüphanesi: token tabanlı bileşenler ve
-      utility sınıfları, açık/karanlık tema desteğiyle. Sürüm 1.0.0 —
-      etkileşim JS'i (dropdown, modal, navbar, alert, tabs, accordion,
-      toast, offcanvas) ve tüm bileşenler dahil.
+      utility sınıfları, açık/karanlık tema ve vurgu (accent) desteğiyle.
+      Sürüm 1.0.0 — etkileşim JS'i (dropdown, modal, navbar, alert, tabs,
+      accordion, toast, offcanvas, komut paneli) ve tüm bileşenler dahil.
     </p>
 
     <nav aria-label="breadcrumb">
@@ -270,7 +278,7 @@
 
     <hr>
 
-    <h2>Grid</h2>
+    <h2 id="grid">Grid</h2>
     <div class="row gap-4">
       <div class="col-12 col-md-6 col-lg-4">
         <div class="card card-hover">
@@ -310,8 +318,8 @@
         <tbody>
           <tr><td>1. Temel</td><td><span class="badge badge-success">Tamam</span></td><td>Utilities + build onarımı</td></tr>
           <tr><td>2. Etkileşim</td><td><span class="badge badge-success">Tamam</span></td><td>JS modülleri + yeni bileşenler</td></tr>
-          <tr><td>3. Dokümantasyon</td><td><span class="badge badge-warning text-dark">Bekliyor</span></td><td>Showcase + erişilebilirlik</td></tr>
-          <tr class="table-info"><td>4. Teslim</td><td><span class="badge badge-secondary">Planlandı</span></td><td>Paketleme + yayın</td></tr>
+          <tr><td>3. Dokümantasyon</td><td><span class="badge badge-success">Tamam</span></td><td>Showcase + erişilebilirlik</td></tr>
+          <tr class="table-info"><td>4. Teslim</td><td><span class="badge badge-success">Tamam</span></td><td>Paketleme + yayın</td></tr>
         </tbody>
       </table>
     </div>
@@ -323,10 +331,69 @@
       <li class="list-group-item disabled">Devre dışı öğe</li>
     </ul>
 
+    <hr>
+
+    <h2>Vurgu Teması (Accent)</h2>
+    <p>Üstteki butonlarla <code>data-accent</code> değişir; yalnızca
+      <code>--color-primary</code> güncellenir, derleme gerekmez. Seçim
+      <code>localStorage</code>'da saklanır. JS ile de:
+      <code>Stylix.setAccent("ocean")</code>.</p>
+    <p><button class="btn btn-primary" type="button">Birincil</button>
+      <button class="btn btn-outline-primary" type="button">Konturlu</button>
+      <span class="badge badge-primary">Rozet</span></p>
+
+    <hr>
+
+    <h2>Zaman Çizelgesi</h2>
+    <ol class="timeline">
+      <li class="timeline-item done">
+        <span class="timeline-time">Parça 1</span>
+        <h3 class="timeline-title">Temel</h3>
+        <p class="timeline-text">Token tabanlı SCSS mimarisi ve utilities katmanı.</p>
+      </li>
+      <li class="timeline-item done">
+        <span class="timeline-time">Parça 2</span>
+        <h3 class="timeline-title">Etkileşim</h3>
+        <p class="timeline-text">Dropdown, modal, tabs, accordion, toast ve offcanvas.</p>
+      </li>
+      <li class="timeline-item active">
+        <span class="timeline-time">Şimdi</span>
+        <h3 class="timeline-title">Vurgu temaları, Timeline ve Komut Paneli</h3>
+        <p class="timeline-text">Runtime'da değişen vurgu rengi ve iki yeni bileşen.</p>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-time">Sırada</span>
+        <h3 class="timeline-title">Yeni bileşenler</h3>
+        <p class="timeline-text">Geri bildirimlere göre genişletilecek.</p>
+      </li>
+    </ol>
+
+    <hr>
+
+    <h2>Komut Paneli</h2>
+    <p><kbd>Ctrl+K</kbd> (Mac: <kbd>Cmd+K</kbd>) ile açılır, yazdıkça filtrelenir,
+      ok tuşlarıyla gezinilir, <kbd>Enter</kbd> ile seçilir, <kbd>Esc</kbd> ile kapanır.</p>
+    <p><button class="btn btn-primary" type="button" data-command-palette-open="#demoPalette">Paneli Aç</button></p>
+
     <p class="mt-5 text-sm text-muted">
       Parça 1–4 tamam. Detay: <code>PLAN.md</code> ve <code>docs/integrations.md</code>
     </p>
   </main>
+
+  <!-- Komut paneli: açmak için Ctrl/Cmd+K veya data-command-palette-open -->
+  <div class="command-palette" id="demoPalette" role="dialog" aria-modal="true" aria-label="Komut paneli" aria-hidden="true">
+    <div class="command-palette-dialog">
+      <label class="visually-hidden" for="demoPaletteInput">Komut ara</label>
+      <input class="command-palette-input" id="demoPaletteInput" type="text" placeholder="Komut veya bölüm ara…" autocomplete="off">
+      <ul class="command-palette-list">
+        <li><a class="command-palette-item" href="#tipografi">Tipografi</a></li>
+        <li><a class="command-palette-item" href="#tabs">Sekmeler</a></li>
+        <li><a class="command-palette-item" href="#tablolar">Tablo &amp; Liste</a></li>
+        <li><a class="command-palette-item" href="#grid">Grid</a></li>
+      </ul>
+      <div class="command-palette-hint">Yukarı / Aşağı ile gezin · Enter ile seç · Esc ile kapat</div>
+    </div>
+  </div>
 
   <!-- Toast: sağ üstte, tetikleyiciler data-toast-target="#demoToast" kullanır -->
   <div class="toast-container toast-container-top-end">

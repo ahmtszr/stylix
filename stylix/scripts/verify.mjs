@@ -114,6 +114,20 @@ if (!colors || !onColors) {
   if (!failures.length) pass(`Metin kontrastı AA (en düşük ${worst.toFixed(2)}:1)`);
 }
 
+// --- 3b. Vurgu (accent) kontrastı: beyaz metin üzerinde AA ---
+const accents = parseMap(variables, "accents");
+if (!accents) {
+  fail("_variables.scss içinde $accents parse edilemedi.");
+} else {
+  let worst = Infinity;
+  for (const [name, hex] of accents) {
+    const ratio = contrast(hex, "#ffffff");
+    worst = Math.min(worst, ratio);
+    if (ratio < 4.5) fail(`Accent kontrast AA altında: ${name} (${hex}) üzerinde #ffffff = ${ratio.toFixed(2)}:1`);
+  }
+  if (!failures.length) pass(`Accent kontrastı AA (en düşük ${worst.toFixed(2)}:1)`);
+}
+
 // --- 4. Docs token tablosu güncelliği ---
 if (existsSync(join(root, "docs/index.html"))) {
   const docs = read("docs/index.html");

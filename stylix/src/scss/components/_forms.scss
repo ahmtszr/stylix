@@ -268,11 +268,11 @@ textarea.form-control {
 
 @each $name, $value in $colors {
   .form-control-#{$name} {
-    border-color: #{$value};
+    border-color: var(--color-#{$name});
 
     &:focus {
-      border-color: #{$value};
-      box-shadow: 0 0 0 3px color-mix(in srgb, #{$value} 25%, transparent);
+      border-color: var(--color-#{$name});
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-#{$name}) 25%, transparent);
     }
   }
 }

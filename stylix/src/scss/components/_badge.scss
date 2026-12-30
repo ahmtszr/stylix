@@ -16,13 +16,13 @@
 
 @each $name, $value in $colors {
   .badge-#{$name} {
-    color: map.get($text-on-colors, $name);
-    background-color: #{$value};
+    color: var(--on-#{$name});
+    background-color: var(--color-#{$name});
   }
 
   .badge-outline-#{$name} {
-    color: #{$value};
+    color: var(--color-#{$name});
     background-color: transparent;
-    border: 1px solid #{$value};
+    border: 1px solid var(--color-#{$name});
   }
 }

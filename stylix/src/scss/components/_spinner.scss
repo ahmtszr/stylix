@@ -65,6 +65,6 @@
 @each $name, $value in $colors {
   .spinner-border-#{$name},
   .spinner-grow-#{$name} {
-    color: #{$value};
+    color: var(--color-#{$name});
   }
 }

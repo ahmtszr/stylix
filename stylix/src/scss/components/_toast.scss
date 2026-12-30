@@ -75,7 +75,7 @@
 
 @each $name, $value in $colors {
   .toast-#{$name} {
-    background-color: color-mix(in srgb, #{$value} 12%, transparent);
-    border-color: color-mix(in srgb, #{$value} 40%, transparent);
+    background-color: color-mix(in srgb, var(--color-#{$name}) 12%, transparent);
+    border-color: color-mix(in srgb, var(--color-#{$name}) 40%, transparent);
   }
 }

@@ -12,6 +12,8 @@
   }
 
   var THEME_STORAGE_KEY = "stylix-theme";
+  var ACCENT_STORAGE_KEY = "stylix-accent";
+  var ACCENT_NAMES = ["ocean", "forest", "sunset", "rose"]; // _variables.scss $accents ile aynı
   var MOBILE_QUERY = "(max-width: 991.98px)"; // lg breakpoint altı
 
   // ---------- Yardımcılar ----------
@@ -72,6 +74,48 @@
     // Kaydedilmiş tercih > sistem tercihi > aydınlık
     var initial = getStoredTheme() || (systemPrefersDark() ? "dark" : "light");
     applyTheme(initial);
+  }
+
+  // ---------- Vurgu (accent) teması ----------
+
+  function getStoredAccent() {
+    try {
+      return window.localStorage.getItem(ACCENT_STORAGE_KEY);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function storeAccent(accent) {
+    try {
+      if (accent) window.localStorage.setItem(ACCENT_STORAGE_KEY, accent);
+      else window.localStorage.removeItem(ACCENT_STORAGE_KEY);
+    } catch (error) {
+      // Depolama kapalıysa vurgu yine de bu sayfada geçerli olur.
+    }
+  }
+
+  function setAccent(accent) {
+    if (accent && ACCENT_NAMES.indexOf(accent) === -1) return;
+    if (accent) document.documentElement.setAttribute("data-accent", accent);
+    else document.documentElement.removeAttribute("data-accent");
+    storeAccent(accent || null);
+    $all("[data-accent]").forEach(function (button) {
+      var value = button.getAttribute("data-accent");
+      var isActive = (value === accent) || (value === "default" && !accent);
+      button.setAttribute("aria-pressed", String(isActive));
+      button.classList.toggle("active", isActive);
+    });
+  }
+
+  function getAccent() {
+    return document.documentElement.getAttribute("data-accent") || "default";
+  }
+
+  function initAccent() {
+    var stored = getStoredAccent();
+    if (stored && ACCENT_NAMES.indexOf(stored) !== -1) setAccent(stored);
+    else setAccent(null);
   }
 
   // ---------- Dropdown ----------
@@ -179,6 +223,63 @@
       lastFocusedBeforeOffcanvas.focus();
     }
     lastFocusedBeforeOffcanvas = null;
+  }
+
+  // ---------- Komut paneli ----------
+
+  var openPaletteEl = null;
+  var openPaletteBackdrop = null;
+
+  function paletteItems(palette) {
+    return $all(".command-palette-item", palette).filter(function (item) {
+      return item.style.display !== "none";
+    });
+  }
+
+  function setPaletteSelection(palette, index) {
+    var items = paletteItems(palette);
+    if (!items.length) return;
+    index = ((index % items.length) + items.length) % items.length;
+    items.forEach(function (item) { item.classList.remove("active"); });
+    items[index].classList.add("active");
+    items[index].scrollIntoView({ block: "nearest" });
+  }
+
+  function filterPalette(palette, query) {
+    var needle = (query || "").toLocaleLowerCase("tr-TR");
+    $all(".command-palette-item", palette).forEach(function (item) {
+      var match = !needle || item.textContent.toLocaleLowerCase("tr-TR").indexOf(needle) !== -1;
+      item.style.display = match ? "" : "none";
+    });
+    setPaletteSelection(palette, 0);
+  }
+
+  function openCommandPalette(palette) {
+    if (!palette || palette === openPaletteEl) return;
+    closeCommandPalette();
+    openPaletteEl = palette;
+    openPaletteBackdrop = createBackdrop("command-palette-backdrop");
+    palette.classList.add("show");
+    palette.removeAttribute("aria-hidden");
+    document.body.classList.add("modal-open");
+    var input = $(".command-palette-input", palette);
+    if (input) {
+      input.value = "";
+      filterPalette(palette, "");
+      input.focus();
+    }
+  }
+
+  function closeCommandPalette() {
+    if (!openPaletteEl) return;
+    openPaletteEl.classList.remove("show");
+    openPaletteEl.setAttribute("aria-hidden", "true");
+    openPaletteEl = null;
+    if (openPaletteBackdrop) {
+      openPaletteBackdrop.remove();
+      openPaletteBackdrop = null;
+    }
+    document.body.classList.remove("modal-open");
   }
 
   // ---------- Navbar ----------
@@ -306,6 +407,35 @@
   function onClick(event) {
     var target = event.target;
 
+    var accentButton = target.closest("[data-accent]");
+    if (accentButton) {
+      var accentValue = accentButton.getAttribute("data-accent");
+      setAccent(accentValue === "default" ? null : accentValue);
+      return;
+    }
+
+    var paletteOpen = target.closest("[data-command-palette-open]");
+    if (paletteOpen) {
+      event.preventDefault();
+      openCommandPalette(document.querySelector(paletteOpen.getAttribute("data-command-palette-open")));
+      return;
+    }
+
+    if (target.closest("[data-command-palette-close]")) {
+      closeCommandPalette();
+      return;
+    }
+
+    if (target.closest(".command-palette-item")) {
+      closeCommandPalette();
+      return;
+    }
+
+    if (openPaletteBackdrop && target === openPaletteBackdrop) {
+      closeCommandPalette();
+      return;
+    }
+
     var themeToggle = target.closest("[data-theme-toggle]");
     if (themeToggle) {
       var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -334,6 +464,9 @@
         document.querySelector(toastTriggerEarly.getAttribute("data-toast-target")),
         earlyDelay ? parseInt(earlyDelay, 10) : undefined
       );
+      // Aynı buton modal/offcanvas kapatıyorsa o da kapanır.
+      if (target.closest("[data-modal-close]")) closeModal();
+      if (target.closest("[data-offcanvas-close]")) closeOffcanvas();
       return;
     }
 
@@ -438,6 +571,43 @@
   }
 
   function onKeydown(event) {
+    // Ctrl/Cmd+K: komut panelini aç/kapat.
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      var firstPalette = $(".command-palette");
+      if (firstPalette) {
+        if (openPaletteEl === firstPalette) closeCommandPalette();
+        else openCommandPalette(firstPalette);
+      }
+      return;
+    }
+
+    // Komut paneli açıkken: yazarken filtrele, ok tuşları gezin, Enter seç.
+    if (openPaletteEl && event.target.classList && event.target.classList.contains("command-palette-input")) {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        var items = paletteItems(openPaletteEl);
+        var current = items.findIndex(function (item) { return item.classList.contains("active"); });
+        setPaletteSelection(openPaletteEl, current + (event.key === "ArrowDown" ? 1 : -1));
+        return;
+      }
+      if (event.key === "Enter") {
+        var active = $(".command-palette-item.active", openPaletteEl);
+        if (active) {
+          event.preventDefault();
+          active.click();
+        }
+        return;
+      }
+      if (event.key === "Escape") {
+        closeCommandPalette();
+        return;
+      }
+      // Yazı değişikliği input'un "input" olayı yerine burada yakalanmaz;
+      // filtreleme aşağıda DOMContentLoaded sonrası dinleyiciyle yapılır.
+      return;
+    }
+
     // Sekmeler: ArrowLeft/Right/Home/End ile gezin, odaklanan sekmeyi aktif et.
     var tabLink = event.target.closest && event.target.closest(".nav-tabs .nav-link");
     if (tabLink && ["ArrowRight", "ArrowLeft", "Home", "End"].indexOf(event.key) !== -1) {
@@ -471,6 +641,10 @@
     }
 
     if (event.key === "Escape") {
+      if (openPaletteEl) {
+        closeCommandPalette();
+        return;
+      }
       if (openModalEl) {
         closeModal();
         return;
@@ -506,6 +680,13 @@
 
   function init() {
     initTheme();
+    initAccent();
+    $all(".command-palette-input").forEach(function (input) {
+      input.addEventListener("input", function () {
+        var palette = input.closest(".command-palette");
+        if (palette) filterPalette(palette, input.value);
+      });
+    });
     document.addEventListener("click", onClick);
     document.addEventListener("keydown", onKeydown);
   }
@@ -525,6 +706,10 @@
     getTheme: function () {
       return document.documentElement.getAttribute("data-theme");
     },
+    setAccent: setAccent,
+    getAccent: getAccent,
+    openCommandPalette: openCommandPalette,
+    closeCommandPalette: closeCommandPalette,
     openModal: openModal,
     closeModal: closeModal,
     openOffcanvas: openOffcanvas,

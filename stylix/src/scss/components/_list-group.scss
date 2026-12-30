@@ -78,8 +78,8 @@
 
 @each $name, $value in $colors {
   .list-group-item-#{$name} {
-    color: color-mix(in srgb, #{$value} 75%, #000000);
-    background-color: color-mix(in srgb, #{$value} 12%, transparent);
-    border-color: color-mix(in srgb, #{$value} 40%, transparent);
+    color: color-mix(in srgb, var(--color-#{$name}) 75%, #000000);
+    background-color: color-mix(in srgb, var(--color-#{$name}) 12%, transparent);
+    border-color: color-mix(in srgb, var(--color-#{$name}) 40%, transparent);
   }
 }

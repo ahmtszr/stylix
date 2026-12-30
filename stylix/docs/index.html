@@ -46,6 +46,8 @@
           <a href="#table">Tablolar &amp; Listeler</a>
           <a href="#toast">Toast &amp; Offcanvas</a>
           <a href="#grid">Grid</a>
+          <a href="#timeline">Zaman Çizelgesi</a>
+          <a href="#komut-paneli">Komut Paneli</a>
           <a href="#utilities">Utilities</a>
         </nav>
       </div>
@@ -159,6 +161,21 @@
 &lt;div style="--color-primary: #7c3aed;"&gt;
   &lt;button class="btn btn-primary"&gt;Mor birincil&lt;/button&gt;
 &lt;/div&gt;</code></pre>
+          </div>
+          <h3>Vurgu (accent) temaları</h3>
+          <p><code>&lt;html data-accent="ocean"&gt;</code> ile yalnızca birincil renk değişir;
+            bileşenler <code>--color-primary</code>'i kullandığı için derleme gerekmez.
+            Hazır vurgular: <code>ocean</code>, <code>forest</code>, <code>sunset</code>,
+            <code>rose</code> (varsayılan indigo). JS ile <code>Stylix.setAccent("ocean")</code>
+            veya <code>data-accent="ocean"</code> butonları kullanılır; seçim
+            <code>localStorage</code>'da saklanır. Aşağıdaki butonlar bu sayfayı etkiler:</p>
+          <div class="docs-example d-flex flex-wrap gap-2">
+            <button class="btn btn-sm btn-outline-secondary" type="button" data-accent="default" aria-pressed="true">Varsayılan</button>
+            <button class="btn btn-sm btn-outline-secondary" type="button" data-accent="ocean" aria-pressed="false">Okyanus</button>
+            <button class="btn btn-sm btn-outline-secondary" type="button" data-accent="forest" aria-pressed="false">Orman</button>
+            <button class="btn btn-sm btn-outline-secondary" type="button" data-accent="sunset" aria-pressed="false">Gün Batımı</button>
+            <button class="btn btn-sm btn-outline-secondary" type="button" data-accent="rose" aria-pressed="false">Gül</button>
+            <button class="btn btn-sm btn-primary" type="button">Önizleme</button>
           </div>
           <h3>Karanlık mod</h3>
           <p><code>&lt;html data-theme="dark"&gt;</code> ile açılır; sistem karanlık moddaysa ve
@@ -655,6 +672,69 @@
           </div>
         </section>
 
+        <!-- Zaman Çizelgesi -->
+        <section class="docs-section" id="timeline" data-search="timeline zaman cizelgesi gecmis adimlar done active">
+          <h2>Zaman Çizelgesi</h2>
+          <p>Adım adım süreçler ve geçmişler için dikey çizelge. <code>.done</code> tamamlanan,
+            <code>.active</code> güncel adımı gösterir; <code>.timeline-success</code> gibi
+            sınıflarla nokta rengi değişir.</p>
+          <div class="docs-example">
+            <ol class="timeline">
+              <li class="timeline-item done">
+                <span class="timeline-time">12 Aralık</span>
+                <h3 class="timeline-title">Sipariş alındı</h3>
+                <p class="timeline-text">Onay e-postası gönderildi.</p>
+              </li>
+              <li class="timeline-item active">
+                <span class="timeline-time">14 Aralık</span>
+                <h3 class="timeline-title">Kargoya verildi</h3>
+                <p class="timeline-text">Kargo takip numarası tanımlandı.</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-time">16 Aralık</span>
+                <h3 class="timeline-title">Teslim</h3>
+                <p class="timeline-text">Adrese teslim edilecek.</p>
+              </li>
+            </ol>
+          </div>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;ol class="timeline"&gt;
+  &lt;li class="timeline-item done"&gt;
+    &lt;span class="timeline-time"&gt;12 Aralık&lt;/span&gt;
+    &lt;h3 class="timeline-title"&gt;Sipariş alındı&lt;/h3&gt;
+    &lt;p class="timeline-text"&gt;Onay e-postası gönderildi.&lt;/p&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Komut Paneli -->
+        <section class="docs-section" id="komut-paneli" data-search="komut paneli command palette ctrl k arama hizli gezinme">
+          <h2>Komut Paneli</h2>
+          <p><kbd>Ctrl+K</kbd> (Mac: <kbd>Cmd+K</kbd>) ile açılır, yazdıkça filtrelenir,
+            ok tuşlarıyla gezinilir, <kbd>Enter</kbd> ile seçilir, <kbd>Esc</kbd> ile kapanır.
+            Açmak için <code>data-command-palette-open="#id"</code> de kullanılabilir.</p>
+          <div class="docs-example">
+            <button class="btn btn-primary" type="button" data-command-palette-open="#docsPalette">Paneli Aç</button>
+          </div>
+          <div class="docs-code-wrap">
+            <button class="btn btn-sm btn-outline-secondary docs-copy" type="button">Kodu Kopyala</button>
+            <pre><code>&lt;button type="button" data-command-palette-open="#cmdk"&gt;Paneli Aç&lt;/button&gt;
+
+&lt;div class="command-palette" id="cmdk" role="dialog" aria-modal="true" aria-hidden="true"&gt;
+  &lt;div class="command-palette-dialog"&gt;
+    &lt;label class="visually-hidden" for="cmdkInput"&gt;Komut ara&lt;/label&gt;
+    &lt;input class="command-palette-input" id="cmdkInput" type="text" placeholder="Komut ara…"&gt;
+    &lt;ul class="command-palette-list"&gt;
+      &lt;li&gt;&lt;a class="command-palette-item" href="#butonlar"&gt;Butonlar&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;div class="command-palette-hint"&gt;Yukarı / Aşağı ile gezin · Enter ile seç · Esc ile kapat&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+
         <!-- Utilities -->
         <section class="docs-section" id="utilities" data-search="utility utilities d-flex gap p m text bg display flex spacing renk">
           <h2>Utilities</h2>
@@ -687,6 +767,23 @@
       </div>
     </div>
   </main>
+
+  <!-- Komut paneli: Ctrl/Cmd+K veya data-command-palette-open -->
+  <div class="command-palette" id="docsPalette" role="dialog" aria-modal="true" aria-label="Komut paneli" aria-hidden="true">
+    <div class="command-palette-dialog">
+      <label class="visually-hidden" for="docsPaletteInput">Komut ara</label>
+      <input class="command-palette-input" id="docsPaletteInput" type="text" placeholder="Bölüm ara…" autocomplete="off">
+      <ul class="command-palette-list">
+        <li><a class="command-palette-item" href="#baslangic">Başlangıç</a></li>
+        <li><a class="command-palette-item" href="#butonlar">Butonlar</a></li>
+        <li><a class="command-palette-item" href="#formlar">Formlar</a></li>
+        <li><a class="command-palette-item" href="#modal">Modal</a></li>
+        <li><a class="command-palette-item" href="#timeline">Zaman Çizelgesi</a></li>
+        <li><a class="command-palette-item" href="#utilities">Utilities</a></li>
+      </ul>
+      <div class="command-palette-hint">Yukarı / Aşağı ile gezin · Enter ile seç · Esc ile kapat</div>
+    </div>
+  </div>
 
   <script src="../dist/js/stylix.js"></script>
   <script src="docs.js"></script>

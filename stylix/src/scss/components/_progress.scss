@@ -56,7 +56,7 @@
 
 @each $name, $value in $colors {
   .progress-bar-#{$name} {
-    color: map.get($text-on-colors, $name);
-    background-color: #{$value};
+    color: var(--on-#{$name});
+    background-color: var(--color-#{$name});
   }
 }

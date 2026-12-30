@@ -44,46 +44,46 @@
 // Dolu varyantlar: .btn-primary, .btn-success ...
 @each $name, $value in $colors {
   .btn-#{$name} {
-    $on-color: map.get($text-on-colors, $name);
+    $on-color: var(--on-#{$name});
     color: $on-color;
-    background-color: #{$value};
-    border-color: #{$value};
+    background-color: var(--color-#{$name});
+    border-color: var(--color-#{$name});
 
     &:hover,
     &:focus-visible {
       color: $on-color;
-      background-color: color-mix(in srgb, #{$value} 85%, #000000);
-      border-color: color-mix(in srgb, #{$value} 85%, #000000);
+      background-color: color-mix(in srgb, var(--color-#{$name}) 85%, #000000);
+      border-color: color-mix(in srgb, var(--color-#{$name}) 85%, #000000);
     }
 
     &:focus-visible {
-      box-shadow: 0 0 0 3px color-mix(in srgb, #{$value} 30%, transparent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-#{$name}) 30%, transparent);
     }
   }
 
   // Konturlu varyantlar: .btn-outline-primary ...
   .btn-outline-#{$name} {
-    color: #{$value};
+    color: var(--color-#{$name});
     background-color: transparent;
-    border-color: #{$value};
+    border-color: var(--color-#{$name});
 
     &:hover,
     &:focus-visible {
-      color: map.get($text-on-colors, $name);
-      background-color: #{$value};
-      border-color: #{$value};
+      color: var(--on-#{$name});
+      background-color: var(--color-#{$name});
+      border-color: var(--color-#{$name});
     }
   }
 
   // Hayalet varyantlar: .btn-ghost-primary ...
   .btn-ghost-#{$name} {
-    color: #{$value};
+    color: var(--color-#{$name});
     background-color: transparent;
     border-color: transparent;
 
     &:hover,
     &:focus-visible {
-      background-color: color-mix(in srgb, #{$value} 12%, transparent);
+      background-color: color-mix(in srgb, var(--color-#{$name}) 12%, transparent);
     }
   }
 }

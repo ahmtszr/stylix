@@ -55,6 +55,29 @@ renk/ölçek değişikliği için Yöntem 1 tercih edilir. Sass seviyesinde
 tamamen yeni bir tema istiyorsan `_variables.scss`'i kopyala ve kendi
 `main.scss`'inde o kopyayı kullan.
 
+## Yöntem 3: Vurgu (accent) temaları
+
+Hazır vurgular, yalnızca `--color-primary` ve `--on-primary` değişkenlerini
+değiştirir; derleme gerekmez ve tüm bileşenler (buton, rozet, alert,
+progress, pagination vb.) otomatik güncellenir:
+
+```html
+<html data-accent="ocean">   <!-- ocean | forest | sunset | rose -->
+```
+
+```js
+Stylix.setAccent("forest");  // "default" varsayılan indigo'ya döner
+Stylix.getAccent();          // "forest"
+```
+
+```html
+<button data-accent="ocean" aria-pressed="false">Okyanus</button>
+```
+
+Seçim `localStorage`'da saklanır. Yeni vurgu eklemek için
+`_variables.scss` içindeki `$accents` map'ine giriş ekle; `npm run verify`
+beyaz metinle AA kontrastını denetler.
+
 ## Karanlık mod
 
 - Manuel: `<html data-theme="dark">`

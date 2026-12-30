@@ -14,6 +14,10 @@
   @each $name, $value in $colors {
     --color-#{$name}: #{$value};
   }
+  // Dolu renkler üzerindeki metin rengi: --on-primary, --on-success ...
+  @each $name, $value in $text-on-colors {
+    --on-#{$name}: #{$value};
+  }
   @each $name, $value in $grays {
     --color-#{$name}: #{$value};
   }
@@ -67,4 +71,14 @@
 // Manuel seçim: <html data-theme="dark">
 [data-theme="dark"] {
   @include theme-dark;
+}
+
+// Vurgu temaları: <html data-accent="ocean"> ile birincil rengi değiştir.
+// Bileşenler --color-primary'i kullandığı için tek satırda tüm sayfa
+// güncellenir; JS ile Stylix.setAccent("ocean") da aynı sonucu verir.
+@each $name, $value in $accents {
+  [data-accent="#{$name}"] {
+    --color-primary: #{$value};
+    --on-primary: #ffffff;
+  }
 }

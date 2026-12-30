@@ -28,6 +28,17 @@ $text-on-colors: (
   "black": #ffffff
 );
 
+// Vurgu (accent) temaları: [data-accent="..."] ile yalnızca
+// --color-primary / --on-primary değişir; derleme gerekmez.
+// Varsayılan vurgu, $colors içindeki "primary" (#4f46e5) değeridir.
+// Tüm vurgular beyaz metinle WCAG AA (>= 4.5:1) sağlar; verify denetler.
+$accents: (
+  "ocean": #0369a1,
+  "forest": #15803d,
+  "sunset": #c2410c,
+  "rose": #be123c
+);
+
 $grays: (
   gray-100: #f1f5f9,
   gray-200: #e2e8f0,
