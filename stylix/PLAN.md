@@ -1,8 +1,8 @@
 # Stylix — 4 Parçalık Yapım Planı
 
 Proje adı: **Stylix** (npm adı: `stylix`, JS globali: `window.Stylix`).
-Proje: Tailwind (utility-first) + Bootstrap (bileşen) karışımı, saf SCSS tabanlı
-bir UI kütüphanesi. Her parça tamamlanıp doğrulandıktan sonra sıradaki başlanır.
+Proje: Saf SCSS tabanlı bir UI kütüphanesi (token tabanlı bileşenler ve
+utility sınıfları). Her parça tamamlanıp doğrulandıktan sonra sıradaki başlanır.
 Baştan sona tek seferde yapılmaz.
 
 ## Parça 1 — Temel / Foundation ✅ (bu parça)
