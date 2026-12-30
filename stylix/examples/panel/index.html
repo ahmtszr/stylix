@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Stylix ile hazırlanmış örnek yönetici paneli sayfası.">
+  <title>Stylix Panel — Örnek Dashboard</title>
+  <link rel="stylesheet" href="../../dist/css/main.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Üst çubuk -->
+  <nav class="navbar navbar-sticky" aria-label="Panel menüsü">
+    <button class="btn btn-ghost-secondary btn-sm d-lg-none" type="button" data-offcanvas-open="#sideOffcanvas" aria-label="Kenar menüyü aç">☰</button>
+    <a class="navbar-brand" href="#">Stylix<span class="badge badge-primary ms-2">Panel</span></a>
+    <div class="navbar-collapse">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="#genel-bakis">Genel Bakış</a></li>
+        <li class="nav-item"><a class="nav-link" href="#kullanicilar">Kullanıcılar</a></li>
+        <li class="nav-item"><a class="nav-link" href="#aktivite">Aktivite</a></li>
+        <li class="nav-item"><a class="nav-link" href="#ayarlar">Ayarlar</a></li>
+      </ul>
+      <button class="btn btn-primary btn-sm" type="button" data-command-palette-open="#panelPalette">Komut Paneli (Ctrl+K)</button>
+      <button class="btn btn-ghost-secondary btn-sm" type="button" data-theme-toggle aria-pressed="false">Karanlık Moda Geç</button>
+    </div>
+  </nav>
+
+  <div class="container py-6">
+    <div class="row gap-4 align-items-start">
+
+      <!-- Kenar menü (masaüstü) -->
+      <aside class="col-12 col-lg-3 d-none d-lg-block">
+        <div class="card">
+          <div class="card-header fw-semibold">Bölümler</div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item active"><a class="text-decoration-none" href="#genel-bakis">Genel Bakış</a></li>
+            <li class="list-group-item"><a class="text-decoration-none" href="#kullanicilar">Kullanıcılar <span class="badge badge-primary ms-2">8</span></a></li>
+            <li class="list-group-item"><a class="text-decoration-none" href="#aktivite">Aktivite</a></li>
+            <li class="list-group-item"><a class="text-decoration-none" href="#ayarlar">Ayarlar</a></li>
+          </ul>
+        </div>
+        <div class="card mt-4">
+          <div class="card-body">
+            <p class="card-text fw-semibold mb-2">Aylık hedef</p>
+            <div class="progress mb-2"><div class="progress-bar progress-bar-success" style="width: 72%">%72</div></div>
+            <p class="card-text text-muted text-sm mb-0">1.248 / 1.750 kullanıcı</p>
+          </div>
+        </div>
+      </aside>
+
+      <main class="col-12 col-lg-9">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">Panel</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Genel Bakış</li>
+          </ol>
+        </nav>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <h1 class="mb-0">Genel Bakış</h1>
+          <div class="d-flex flex-wrap gap-2" role="group" aria-label="Vurgu teması">
+            <button class="btn btn-outline-secondary btn-sm" type="button" data-accent="default" aria-pressed="true">Varsayılan</button>
+            <button class="btn btn-outline-secondary btn-sm" type="button" data-accent="ocean" aria-pressed="false">Okyanus</button>
+            <button class="btn btn-outline-secondary btn-sm" type="button" data-accent="forest" aria-pressed="false">Orman</button>
+            <button class="btn btn-outline-secondary btn-sm" type="button" data-accent="sunset" aria-pressed="false">Gün Batımı</button>
+            <button class="btn btn-outline-secondary btn-sm" type="button" data-accent="rose" aria-pressed="false">Gül</button>
+          </div>
+        </div>
+
+        <div class="alert alert-warning alert-dismissible" role="alert">
+          <span><strong>Bakım duyurusu:</strong> Pazar 02.00–03.00 arası kısa bir bakım yapılacaktır.</span>
+          <button class="btn-close" type="button" aria-label="Duyuruyu kapat"></button>
+        </div>
+
+        <!-- Özet kartları -->
+        <section class="row gap-4 mb-6" aria-label="Özet">
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="card card-hover"><div class="card-body">
+              <p class="text-muted text-sm mb-1">Toplam Kullanıcı</p>
+              <p class="fw-extrabold text-3xl mb-1">1.248</p>
+              <span class="badge badge-success">+12% bu ay</span>
+            </div></div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="card card-hover"><div class="card-body">
+              <p class="text-muted text-sm mb-1">Aktif Oturum</p>
+              <p class="fw-extrabold text-3xl mb-1">342</p>
+              <span class="badge badge-info">Şu an</span>
+            </div></div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="card card-hover"><div class="card-body">
+              <p class="text-muted text-sm mb-1">Aylık Gelir</p>
+              <p class="fw-extrabold text-3xl mb-1">₺84.200</p>
+              <span class="badge badge-success">+8,4%</span>
+            </div></div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-3">
+            <div class="card card-hover"><div class="card-body">
+              <p class="text-muted text-sm mb-1">Bekleyen Destek</p>
+              <p class="fw-extrabold text-3xl mb-1">7</p>
+              <span class="badge badge-danger">2 acil</span>
+            </div></div>
+          </div>
+        </section>
+
+        <!-- Sekmeler: sunucu / büyüme -->
+        <section id="genel-bakis" class="card mb-6">
+          <div class="card-body">
+            <ul class="nav-tabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" type="button" role="tab" data-tab-target="#pane-server" aria-selected="true">Sunucu</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" type="button" role="tab" data-tab-target="#pane-growth" aria-selected="false">Büyüme</button>
+              </li>
+            </ul>
+            <div class="tab-content mt-4">
+              <div class="tab-pane active" id="pane-server" role="tabpanel">
+                <p class="d-flex justify-content-between mb-1"><span>CPU</span><span class="text-muted text-sm">%46</span></p>
+                <div class="progress mb-3"><div class="progress-bar" style="width: 46%">%46</div></div>
+                <p class="d-flex justify-content-between mb-1"><span>Bellek</span><span class="text-muted text-sm">%71</span></p>
+                <div class="progress mb-3"><div class="progress-bar progress-bar-info" style="width: 71%">%71</div></div>
+                <p class="d-flex justify-content-between mb-1"><span>Disk</span><span class="text-muted text-sm">%38</span></p>
+                <div class="progress"><div class="progress-bar progress-bar-success" style="width: 38%">%38</div></div>
+              </div>
+              <div class="tab-pane" id="pane-growth" role="tabpanel">
+                <ul class="list-group">
+                  <li class="list-group-item d-flex justify-content-between align-items-center">Yeni kayıtlar (bu hafta) <span class="badge badge-primary">86</span></li>
+                  <li class="list-group-item d-flex justify-content-between align-items-center">E-posta açılma oranı <span class="badge badge-success">%54</span></li>
+                  <li class="list-group-item d-flex justify-content-between align-items-center">Dönüşüm oranı <span class="badge badge-info">%3,2</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Kullanıcılar -->
+        <section id="kullanicilar" class="card mb-6">
+          <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <span class="fw-semibold">Kullanıcılar</span>
+            <div class="input-group" style="max-width: 320px;">
+              <span class="input-group-text">Ara</span>
+              <input class="form-control" id="userSearch" type="search" placeholder="Ad veya rol ara…" aria-label="Kullanıcı ara">
+            </div>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-striped table-hover mb-0">
+                <caption class="visually-hidden">Kullanıcı listesi</caption>
+                <thead>
+                  <tr><th scope="col">Kullanıcı</th><th scope="col">Rol</th><th scope="col">Durum</th><th scope="col">Son görülme</th><th scope="col"><span class="visually-hidden">İşlem</span></th></tr>
+                </thead>
+                <tbody id="userRows"></tbody>
+              </table>
+            </div>
+            <div class="alert alert-warning m-4 d-none" id="userEmpty" role="alert">Aramanla eşleşen kullanıcı bulunamadı.</div>
+          </div>
+          <div class="card-footer d-flex justify-content-center">
+            <nav aria-label="Kullanıcı sayfaları">
+              <ul class="pagination mb-0" id="userPagination"></ul>
+            </nav>
+          </div>
+        </section>
+
+        <!-- Aktivite: Timeline -->
+        <section id="aktivite" class="card mb-6">
+          <div class="card-header fw-semibold">Son Aktiviteler</div>
+          <div class="card-body">
+            <ol class="timeline">
+              <li class="timeline-item done">
+                <span class="timeline-time">Bugün, 09:41</span>
+                <h3 class="timeline-title">Yedekleme tamamlandı</h3>
+                <p class="timeline-text">Otomatik yedek 4 dakikada alındı.</p>
+              </li>
+              <li class="timeline-item done">
+                <span class="timeline-time">Dün, 18:12</span>
+                <h3 class="timeline-title">Yeni kullanıcı kaydı</h3>
+                <p class="timeline-text">Zeynep Arslan kaydoldu.</p>
+              </li>
+              <li class="timeline-item active">
+                <span class="timeline-time">Şimdi</span>
+                <h3 class="timeline-title">Bakım planlandı</h3>
+                <p class="timeline-text">Pazar 02.00–03.00 arası bakım yapılacak.</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Ayarlar -->
+        <section id="ayarlar" class="card">
+          <div class="card-header fw-semibold">Bildirim Ayarları</div>
+          <div class="card-body">
+            <div class="alert alert-success alert-dismissible d-none" id="settingsSuccess" role="alert">
+              <span>Ayarların kaydedildi.</span>
+              <button class="btn-close" type="button" aria-label="Başarı mesajını kapat"></button>
+            </div>
+            <form class="d-flex flex-column gap-4" id="settingsForm">
+              <div>
+                <label class="form-label" for="notifyRange">Bildirim sıklığı: <strong id="notifyValue">%60</strong></label>
+                <input class="form-range" id="notifyRange" type="range" min="0" max="100" value="60" aria-label="Bildirim sıklığı">
+                <div class="progress mt-2"><div class="progress-bar" id="notifyBar" style="width: 60%"></div></div>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" id="notifyEmail" type="checkbox" checked>
+                <label class="form-check-label" for="notifyEmail">E-posta bildirimleri</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" id="notifyPush" type="checkbox">
+                <label class="form-check-label" for="notifyPush">Anlık bildirimler</label>
+              </div>
+              <div>
+                <label class="form-label" for="reportFrequency">Rapor sıklığı</label>
+                <select class="form-select" id="reportFrequency">
+                  <option>Günlük</option>
+                  <option selected>Haftalık</option>
+                  <option>Aylık</option>
+                </select>
+              </div>
+              <div>
+                <button class="btn btn-primary" type="submit">Kaydet</button>
+                <button class="btn btn-ghost-secondary" type="button" data-toast-target="#panelToast">Önizle</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="py-6 mt-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-4">
+      <span class="fw-semibold">Stylix Panel</span>
+      <span class="text-muted text-sm">Stylix 1.0.0 ile hazırlandı · Örnek proje, gerçek veri içermez</span>
+    </div>
+  </footer>
+
+  <!-- Kullanıcı detay modalı -->
+  <div class="modal" id="userModal" role="dialog" aria-modal="true" aria-labelledby="userModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="userModalTitle">Kullanıcı</h5>
+          <button class="btn-close" type="button" data-modal-close aria-label="Modalı kapat"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted mb-2" id="userModalRole"></p>
+          <p id="userModalDetail"></p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost-secondary" type="button" data-modal-close>Vazgeç</button>
+          <button class="btn btn-primary" type="button" data-modal-close data-toast-target="#panelToast">Mesaj Gönder</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kenar menü (mobil) -->
+  <div class="offcanvas offcanvas-start" id="sideOffcanvas" role="dialog" aria-modal="true" aria-labelledby="sideTitle" aria-hidden="true">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="sideTitle">Menü</h5>
+      <button class="btn-close" type="button" data-offcanvas-close aria-label="Menüyü kapat"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item"><a class="text-decoration-none" href="#genel-bakis">Genel Bakış</a></li>
+        <li class="list-group-item"><a class="text-decoration-none" href="#kullanicilar">Kullanıcılar</a></li>
+        <li class="list-group-item"><a class="text-decoration-none" href="#aktivite">Aktivite</a></li>
+        <li class="list-group-item"><a class="text-decoration-none" href="#ayarlar">Ayarlar</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Komut paneli -->
+  <div class="command-palette" id="panelPalette" role="dialog" aria-modal="true" aria-label="Komut paneli" aria-hidden="true">
+    <div class="command-palette-dialog">
+      <label class="visually-hidden" for="panelPaletteInput">Komut ara</label>
+      <input class="command-palette-input" id="panelPaletteInput" type="text" placeholder="Bölüm ara…" autocomplete="off">
+      <ul class="command-palette-list">
+        <li><a class="command-palette-item" href="#genel-bakis">Genel Bakış</a></li>
+        <li><a class="command-palette-item" href="#kullanicilar">Kullanıcılar</a></li>
+        <li><a class="command-palette-item" href="#aktivite">Son Aktiviteler</a></li>
+        <li><a class="command-palette-item" href="#ayarlar">Bildirim Ayarları</a></li>
+      </ul>
+      <div class="command-palette-hint">Yukarı / Aşağı ile gezin · Enter ile seç · Esc ile kapat</div>
+    </div>
+  </div>
+
+  <div class="toast-container toast-container-top-end">
+    <div class="toast toast-success" id="panelToast" role="alert" data-toast-delay="4000">
+      <div class="toast-header"><span class="fw-semibold">Panel</span>
+        <button class="btn-close ms-auto" type="button" data-toast-close aria-label="Bildirim kapat"></button></div>
+      <div class="toast-body">İşlem tamamlandı.</div>
+    </div>
+  </div>
+
+  <script src="../../dist/js/stylix.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

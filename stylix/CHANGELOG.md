@@ -3,6 +3,24 @@
 Bu proje [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) biçimine
 ve [SemVer](https://semver.org/lang/tr/) sürümleme kuralına uyar.
 
+## [Sürümde değil] - 2026-12-30
+
+### Eklenenler
+
+- Vurgu (accent) temaları: `data-accent` / `Stylix.setAccent()` ile
+  `--color-primary` derleme olmadan değişir; tüm renk bileşenleri
+  `var(--color-*)` kullanmaya geçirildi. Vurgu kontrastı `npm run verify`
+  ile denetlenir.
+- Yeni bileşenler: Zaman Çizelgesi (timeline) ve Komut Paneli
+  (Ctrl/Cmd+K, canlı filtre, klavye gezinmesi).
+- İkinci örnek proje: `examples/panel/` (yönetici paneli).
+
+### Düzeltilenler
+
+- Modal/offcanvas içindeki `data-toast-target` butonları artık toast'ı
+  gösterip modalı/offcanvas'ı da kapatıyor.
+- Demo tablosunda Parça 3/4 durumları tamam olarak güncellendi.
+
 ## [1.0.0] - 2026-12-29
 
 İlk kararlı sürüm. Dört parçalık yapım tamamlandı.

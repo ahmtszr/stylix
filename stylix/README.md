@@ -63,12 +63,54 @@ src/scss/
   layout/      container, grid
   components/  buttons, badge, alert, cards, forms, navbar, dropdown, modal,
                spinner, progress, pagination, tabs, accordion, breadcrumb,
-               table, list-group, toast, offcanvas, tooltip
+               table, list-group, toast, offcanvas, tooltip, timeline,
+               command-palette
   utilities/   display, flex, spacing, text, colors
-src/js/        stylix.js (tema, dropdown, modal, navbar, alert, tabs,
-               accordion, toast, offcanvas)
+src/js/        stylix.js (tema + vurgu, dropdown, modal, navbar, alert, tabs,
+               accordion, toast, offcanvas, komut paneli)
 src/demo/      index.html — canlı örnek sayfası
 ```
+
+## Bootstrap ve Tailwind'den farkları
+
+Stylix, ikisinin de kopyası ya da karışımı değildir; bilinçli olarak dar
+bir kapsamda, saf SCSS ile yazılmıştır. Gerçek farklar şunlardır:
+
+- **Derlemeden sonra değişen vurgu (accent) teması:** Renkler tek bir
+  Sass map'inden (`abstracts/_variables.scss`) CSS değişkenlerine çevrilir
+  ve tüm renk bileşenleri `var(--color-*)` kullanır. Bu yüzden
+  `<html data-accent="ocean">` veya `Stylix.setAccent("ocean")` ile
+  birincil renk, sayfayı yeniden derlemeden tüm bileşenlerde değişir
+  (hazır vurgular: ocean, forest, sunset, rose; seçim `localStorage`'da
+  saklanır). Bootstrap 5.3 de CSS değişkeni kullanır ama böyle hazır,
+  tek satırlık vurgu teması sunmaz; Tailwind'de tema değişimi yapılandırma
+  dosyası ve yeniden derleme gerektirir.
+- **Bileşen + utility birlikte, tek token kaynağı:** Tailwind yalnızca
+  utility sınıfları verir (modal, tabs gibi bileşenler yoktur); Bootstrap
+  bileşen ağırlıklıdır. Stylix, 21 bileşeni (buton, modal, tabs,
+  accordion, offcanvas, komut paneli…) ve utility'leri aynı token'larla
+  tek bir CSS çıktısında sunar.
+- **Sıfır bağımlılık, tek JS delegation'ı:** Tek `devDependency` `sass`'tir.
+  `stylix.js`, tüm etkileşimleri tek bir `click`/`keydown` dinleyicisiyle
+  yönetir; bileşen başına `init()` çağrısı gerekmez, dinamik eklenen
+  HTML de otomatik çalışır. Bootstrap'in JS paketi bileşen başına
+  başlatma ister; Tailwind'de JS bileşeni zaten yoktur.
+- **Erişilebilirlik, doğrulama script'ine gömülü:** `npm run verify`,
+  tüm renk ve vurgu eşleşmelerinin WCAG AA kontrastını, demo/docs'taki
+  her sınıfın derlenmiş CSS'te varlığını, breakpoint'leri ve
+  `aria-label` eksiklerini denetler. Modal'da odak hapsi, tabs/dropdown'da
+  klavye gezinmesi ve `prefers-reduced-motion` desteği kütüphaneye dahildir.
+- **Bootstrap/Tailwind'in çekirdeğinde olmayan bileşenler:** Komut paneli
+  (Ctrl/Cmd+K, canlı filtre + klavye gezinmesi) ve zaman çizelgesi
+  (timeline), birinci sınıf bileşen olarak gelir.
+- **Türkçe dokümantasyon ve örnekler:** Dokümantasyon, demo ve iki örnek
+  proje (`examples/kitabevi/`, `examples/panel/`) Türkçe hazırlandı.
+
+Dürüst not: Stylix, Bootstrap/Tailwind kadar olgun, hızlı ya da geniş bir
+ekosisteme sahip değildir; JIT derleme yoktur, bileşen sayısı bilerek
+sınırlıdır. Amacı, küçük projelerde hızlıca kullanılabilecek, teması
+kullanıcı tarafında değişebilen ve erişilebilirliği denetlenebilen sade
+bir kütüphane olmaktır.
 
 ## Demo'yu görme
 
@@ -82,4 +124,7 @@ npx serve .   # veya: python3 -m http.server
 
 `examples/kitabevi/` — navbar, card, modal, tabs, accordion, offcanvas
 (sepet), toast, tablo ve form ile çalışan küçük bir kitapçı sayfası.
-Build sonrası `stylix/` kökünden servis edip `examples/kitabevi/` adresini aç.
+`examples/panel/` — vurgu temaları, zaman çizelgesi, komut paneli ve
+arama/sayfalamalı kullanıcı tablosu ile küçük bir yönetici paneli.
+Build sonrası `stylix/` kökünden servis edip `examples/kitabevi/` veya
+`examples/panel/` adresini aç.

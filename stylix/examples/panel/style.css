@@ -1,0 +1,17 @@
+/* Stylix Panel örneğine özel stiller. Bileşen stilleri tekrar
+   tanımlanmaz; yalnızca kullanıcı baş harfleri için kullanılır. */
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin-right: var(--spacing-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold, 700);
+  color: var(--on-primary);
+  background-color: var(--color-primary);
+  border-radius: var(--radius-full);
+  vertical-align: middle;
+}
