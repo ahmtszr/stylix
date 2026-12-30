@@ -18,6 +18,10 @@
     return (scope || document).querySelector(selector);
   }
 
+  function $all(selector, scope) {
+    return Array.prototype.slice.call((scope || document).querySelectorAll(selector));
+  }
+
   function escapeHtml(value) {
     return String(value == null ? "" : value)
       .replace(/&/g, "&amp;")
@@ -299,11 +303,90 @@
       "</div>" + inner + "</div>";
   }
 
-  function renderPreview() {
+  function updatePreviewHeader() {
     $("#previewTitle").textContent = state.title || "Yeni Form";
     $("#previewDescription").textContent = state.description || "";
+  }
+
+  // Yeniden çizimde önizlemeye yazılan değerlerin kaybolmaması için
+  // önce alan bazında saklanır, çizimden sonra geri yüklenir.
+  function snapshotPreviewValues() {
+    var values = {};
+    $all("#fieldList .builder-field").forEach(function (wrapper) {
+      var id = wrapper.getAttribute("data-field-id");
+      var radios = wrapper.querySelectorAll('input[type="radio"]');
+      if (radios.length) {
+        var checkedRadio = wrapper.querySelector('input[type="radio"]:checked');
+        values[id] = { kind: "radio", value: checkedRadio ? checkedRadio.value : "" };
+        return;
+      }
+      var checks = wrapper.querySelectorAll('input[type="checkbox"]');
+      if (checks.length && wrapper.querySelector(".builder-options")) {
+        values[id] = {
+          kind: "checkboxGroup",
+          values: Array.prototype.filter.call(checks, function (c) { return c.checked; }).map(function (c) { return c.value; })
+        };
+        return;
+      }
+      var single = wrapper.querySelector('input[type="checkbox"]');
+      if (single) {
+        values[id] = { kind: "checkbox", checked: single.checked };
+        return;
+      }
+      var control = wrapper.querySelector(".form-control, .form-select, .form-range");
+      if (control && control.type !== "file") values[id] = { kind: "value", value: control.value };
+    });
+    return values;
+  }
+
+  function restorePreviewValues(values) {
+    $all("#fieldList .builder-field").forEach(function (wrapper) {
+      var saved = values[wrapper.getAttribute("data-field-id")];
+      if (!saved) return;
+      if (saved.kind === "value") {
+        var control = wrapper.querySelector(".form-control, .form-select, .form-range");
+        if (control) {
+          control.value = saved.value;
+          if (control.type === "range") {
+            var label = wrapper.querySelector(".range-value strong");
+            if (label) label.textContent = saved.value;
+          }
+        }
+      } else if (saved.kind === "checkbox") {
+        var single = wrapper.querySelector('input[type="checkbox"]');
+        if (single) single.checked = saved.checked;
+      } else if (saved.kind === "radio") {
+        if (saved.value) {
+          wrapper.querySelectorAll('input[type="radio"]').forEach(function (radio) {
+            radio.checked = radio.value === saved.value;
+          });
+        }
+      } else if (saved.kind === "checkboxGroup") {
+        wrapper.querySelectorAll('input[type="checkbox"]').forEach(function (box) {
+          box.checked = saved.values.indexOf(box.value) !== -1;
+        });
+      }
+    });
+  }
+
+  function renderPreview() {
+    var savedValues = snapshotPreviewValues();
+    updatePreviewHeader();
     $("#emptyState").classList.toggle("d-none", state.fields.length > 0);
     $("#fieldList").innerHTML = state.fields.map(renderField).join("");
+    restorePreviewValues(savedValues);
+  }
+
+  // Seçim, önizlemeyi yeniden çizmeden yalnızca .selected sınıfıyla
+  // işaretlenir. Aksi hâlde input'a tıklamak DOM'u yok eder: yazılan
+  // değer ve odak kaybolur, radio/select değişikliği hiç uygulanmaz.
+  function selectField(id) {
+    if (selectedId === id) return;
+    selectedId = id;
+    $all("#fieldList .builder-field").forEach(function (el) {
+      el.classList.toggle("selected", el.getAttribute("data-field-id") === id);
+    });
+    renderProps();
   }
 
   // ---------- Özellik paneli ----------
@@ -640,21 +723,19 @@
 
     var fieldEl = event.target.closest(".builder-field");
     if (fieldEl) {
-      selectedId = fieldEl.getAttribute("data-field-id");
-      renderPreview();
-      renderProps();
+      selectField(fieldEl.getAttribute("data-field-id"));
     }
   });
 
   $("#formTitle").addEventListener("input", function (event) {
     state.title = event.target.value;
-    renderPreview();
+    updatePreviewHeader();
     save();
   });
 
   $("#formDescription").addEventListener("input", function (event) {
     state.description = event.target.value;
-    renderPreview();
+    updatePreviewHeader();
     save();
   });
 
