@@ -77,3 +77,9 @@ npm run build:css
 # Bir statik sunucu ile src/demo/index.html aç:
 npx serve .   # veya: python3 -m http.server
 ```
+
+## Örnek web projesi
+
+`examples/kitabevi/` — navbar, card, modal, tabs, accordion, offcanvas
+(sepet), toast, tablo ve form ile çalışan küçük bir kitapçı sayfası.
+Build sonrası `stylix/` kökünden servis edip `examples/kitabevi/` adresini aç.
